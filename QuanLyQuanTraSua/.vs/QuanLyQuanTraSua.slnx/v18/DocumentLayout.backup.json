@@ -3,8 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{7218F680-8A62-416F-A89E-7412C04C5376}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{7218F680-8A62-416F-A89E-7412C04C5376}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\forms\\frmmain.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\forms\\frmmain.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\forms\\frmmain.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\forms\\frmmain.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\quanlyquantrasua\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\forms\\frmmain.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\helpers\\iconhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\helpers\\iconhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\helpers\\themecolors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\helpers\\themecolors.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|c:\\users\\hung\\onedrive\\m\u00E1y t\u00EDnh\\6551071033_buihuuhung_quanlyquantrasua\\quanlyquantrasua\\quanlyquantrasua\\helpers\\uihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DBD1E5D9-9DAD-C441-90A8-FC7B6056BB2A}|QuanLyQuanTraSua\\QuanLyQuanTraSua.csproj|solutionrelative:quanlyquantrasua\\helpers\\uihelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,7 +42,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 7,
           "Children": [
             {
               "$type": "Bookmark",
@@ -26,15 +54,99 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Form1.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Form1.cs",
-              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Form1.cs",
-              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Form1.cs [Design]",
-              "RelativeToolTip": "QuanLyQuanTraSua\\Form1.cs [Design]",
+              "DocumentIndex": 1,
+              "Title": "FrmMain.resx",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.resx",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Forms\\FrmMain.resx",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.resx",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Forms\\FrmMain.resx",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-07T03:40:14.952Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Program.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Program.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Program.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-07T01:23:51.48Z",
-              "EditorCaption": " [Design]"
+              "WhenOpened": "2026-12-07T03:39:34.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IconHelper.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\IconHelper.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Helpers\\IconHelper.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\IconHelper.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Helpers\\IconHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:39:15.155Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ThemeColors.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\ThemeColors.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Helpers\\ThemeColors.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\ThemeColors.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Helpers\\ThemeColors.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:39:07.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "UiHelper.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\UiHelper.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Helpers\\UiHelper.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Helpers\\UiHelper.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Helpers\\UiHelper.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:39:08.275Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FrmMain.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.Designer.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Forms\\FrmMain.Designer.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.Designer.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Forms\\FrmMain.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:38:43.902Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FrmMain.cs",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAApwEEAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:37:18.701Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FrmMain.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "RelativeDocumentMoniker": "QuanLyQuanTraSua\\Forms\\FrmMain.cs",
+              "ToolTip": "C:\\Users\\HUNG\\OneDrive\\M\u00E1y t\u00EDnh\\6551071033_BuiHuuHung_QuanLyQuanTraSua\\QuanLyQuanTraSua\\QuanLyQuanTraSua\\Forms\\FrmMain.cs [Design]",
+              "RelativeToolTip": "QuanLyQuanTraSua\\Forms\\FrmMain.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T03:36:29.082Z"
             }
           ]
         }
