@@ -31,5 +31,5 @@ BoBaFlow là ứng dụng desktop hỗ trợ quản lý các hoạt động cơ 
 - Quản lý sản phẩm: Hiển thị danh sách và thực hiện các thao tác quản lý sản phẩm.
 - Bán hàng: Chọn món, quản lý giỏ hàng và thanh toán.
 - Hóa đơn và thống kê: Tra cứu hóa đơn và theo dõi doanh thu.
-7. Lưu trữ dữ liệu
+## Lưu trữ dữ liệu
 Ứng dụng sử dụng SQLite với tệp cơ sở dữ liệu dự kiến có tên bobaflow.db. Dữ liệu sản phẩm, danh mục, hóa đơn và chi tiết hóa đơn được lưu trong cơ sở dữ liệu để có thể sử dụng lại sau khi tắt và mở ứng dụng.
