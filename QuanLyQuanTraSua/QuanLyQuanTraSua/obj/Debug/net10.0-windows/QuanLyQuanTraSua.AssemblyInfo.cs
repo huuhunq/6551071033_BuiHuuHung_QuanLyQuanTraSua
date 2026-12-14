@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("QuanLyQuanTraSua")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+007443e8e8424437c219135f51cc9cbb5e80e331")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ecda2f508b361400a7ca5a928415154870ef5e4c")]
 [assembly: System.Reflection.AssemblyProductAttribute("QuanLyQuanTraSua")]
 [assembly: System.Reflection.AssemblyTitleAttribute("QuanLyQuanTraSua")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

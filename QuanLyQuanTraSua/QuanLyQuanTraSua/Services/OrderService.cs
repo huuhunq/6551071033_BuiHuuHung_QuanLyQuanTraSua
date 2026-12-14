@@ -1,0 +1,164 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.Data.Sqlite;
+using QuanLyQuanTraSua.Data;
+using QuanLyQuanTraSua.Models;
+
+namespace QuanLyQuanTraSua.Services
+{
+    /// <summary>
+    /// Xử lý nghiệp vụ tạo hóa đơn (dùng Transaction) và truy xuất chi tiết hóa đơn từ SQLite.
+    /// </summary>
+    public class OrderService
+    {
+        /// <summary>
+        /// Lưu hóa đơn và danh sách chi tiết món vào SQLite trong cùng một Transaction.
+        /// Trả về OrderId tự động tạo.
+        /// </summary>
+        public int CreateOrder(Order order, List<OrderDetail> details)
+        {
+            if (order == null)
+            {
+                throw new ArgumentNullException(nameof(order));
+            }
+
+            if (details == null || details.Count == 0)
+            {
+                throw new ArgumentException("Giỏ hàng phải có ít nhất 1 sản phẩm.");
+            }
+
+            decimal totalAmount = 0m;
+            foreach (OrderDetail detail in details)
+            {
+                if (detail.ProductId <= 0)
+                {
+                    throw new ArgumentException("Mã sản phẩm trong giỏ hàng không hợp lệ.");
+                }
+
+                if (detail.Quantity <= 0)
+                {
+                    throw new ArgumentException($"Số lượng bán của món \"{detail.ProductName}\" phải lớn hơn 0.");
+                }
+
+                if (detail.UnitPrice < 0)
+                {
+                    throw new ArgumentException($"Đơn giá của món \"{detail.ProductName}\" không hợp lệ.");
+                }
+
+                detail.SubTotal = detail.Quantity * detail.UnitPrice;
+                totalAmount += detail.SubTotal;
+            }
+
+            order.TotalAmount = totalAmount;
+            if (order.CreatedAt == default)
+            {
+                order.CreatedAt = DateTime.Now;
+            }
+
+            using SqliteConnection connection = DatabaseHelper.GetConnection();
+            using SqliteTransaction transaction = connection.BeginTransaction();
+
+            try
+            {
+                using (SqliteCommand insertOrderCmd = connection.CreateCommand())
+                {
+                    insertOrderCmd.Transaction = transaction;
+                    insertOrderCmd.CommandText = @"
+                        INSERT INTO Orders (CreatedAt, TotalAmount, PaymentMethod)
+                        VALUES (@CreatedAt, @TotalAmount, @PaymentMethod);
+                        SELECT last_insert_rowid();";
+
+                    insertOrderCmd.Parameters.AddWithValue("@CreatedAt", order.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss"));
+                    insertOrderCmd.Parameters.AddWithValue("@TotalAmount", Convert.ToDouble(order.TotalAmount));
+                    insertOrderCmd.Parameters.AddWithValue("@PaymentMethod", order.PaymentMethod ?? "Tiền mặt");
+
+                    object? idResult = insertOrderCmd.ExecuteScalar();
+                    order.OrderId = Convert.ToInt32(idResult);
+                }
+
+                foreach (OrderDetail detail in details)
+                {
+                    detail.OrderId = order.OrderId;
+
+                    using SqliteCommand insertDetailCmd = connection.CreateCommand();
+                    insertDetailCmd.Transaction = transaction;
+                    insertDetailCmd.CommandText = @"
+                        INSERT INTO OrderDetails (OrderId, ProductId, Quantity, UnitPrice, SubTotal)
+                        VALUES (@OrderId, @ProductId, @Quantity, @UnitPrice, @SubTotal);";
+
+                    insertDetailCmd.Parameters.AddWithValue("@OrderId", detail.OrderId);
+                    insertDetailCmd.Parameters.AddWithValue("@ProductId", detail.ProductId);
+                    insertDetailCmd.Parameters.AddWithValue("@Quantity", detail.Quantity);
+                    insertDetailCmd.Parameters.AddWithValue("@UnitPrice", Convert.ToDouble(detail.UnitPrice));
+                    insertDetailCmd.Parameters.AddWithValue("@SubTotal", Convert.ToDouble(detail.SubTotal));
+
+                    insertDetailCmd.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+                return order.OrderId;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+
+        public Order? GetOrderById(int orderId)
+        {
+            using SqliteConnection connection = DatabaseHelper.GetConnection();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
+                FROM Orders
+                WHERE OrderId = @OrderId;";
+            command.Parameters.AddWithValue("@OrderId", orderId);
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            if (!reader.Read()) return null;
+
+            DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
+            return new Order
+            {
+                OrderId = reader.GetInt32(0),
+                CreatedAt = createdAt,
+                TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
+                PaymentMethod = reader.GetString(3)
+            };
+        }
+
+        public List<OrderDetail> GetOrderDetails(int orderId)
+        {
+            List<OrderDetail> details = new List<OrderDetail>();
+
+            using SqliteConnection connection = DatabaseHelper.GetConnection();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+                SELECT d.OrderDetailId, d.OrderId, d.ProductId, IFNULL(p.ProductName, 'Sản phẩm đã xóa'),
+                       d.Quantity, d.UnitPrice, d.SubTotal
+                FROM OrderDetails d
+                LEFT JOIN Products p ON d.ProductId = p.ProductId
+                WHERE d.OrderId = @OrderId
+                ORDER BY d.OrderDetailId ASC;";
+            command.Parameters.AddWithValue("@OrderId", orderId);
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                details.Add(new OrderDetail
+                {
+                    OrderDetailId = reader.GetInt32(0),
+                    OrderId = reader.GetInt32(1),
+                    ProductId = reader.GetInt32(2),
+                    ProductName = reader.GetString(3),
+                    Quantity = reader.GetInt32(4),
+                    UnitPrice = Convert.ToDecimal(reader.GetDouble(5)),
+                    SubTotal = Convert.ToDecimal(reader.GetDouble(6))
+                });
+            }
+
+            return details;
+        }
+    }
+}
