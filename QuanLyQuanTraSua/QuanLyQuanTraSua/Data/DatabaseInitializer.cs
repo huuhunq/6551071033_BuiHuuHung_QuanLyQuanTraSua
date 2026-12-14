@@ -91,7 +91,6 @@ namespace QuanLyQuanTraSua.Data
             long count = Convert.ToInt64(checkCmd.ExecuteScalar());
             if (count > 0) return;
 
-            // Lấy CategoryId theo tên danh mục để đảm bảo đúng khóa ngoại
             Dictionary<string, int> categoryIds = new Dictionary<string, int>();
             using (SqliteCommand catCmd = connection.CreateCommand())
             {
@@ -103,22 +102,43 @@ namespace QuanLyQuanTraSua.Data
                 }
             }
 
-            (string Name, string Category, decimal Price)[] sampleProducts =
+            (string Name, string Category, decimal Price, int IsAvailable)[] sampleProducts =
             {
-                ("Trà sữa trân châu đường đen", "Trà sữa", 35000m),
-                ("Trà sữa truyền thống", "Trà sữa", 28000m),
-                ("Trà sữa Matcha đậu đỏ", "Trà sữa", 38000m),
-                ("Trà sữa Ô Long nướng", "Trà sữa", 34000m),
-                ("Trà đào cam sả", "Trà trái cây", 35000m),
-                ("Trà vải hoa hồng", "Trà trái cây", 36000m),
-                ("Trà dâu tằm pha lê", "Trà trái cây", 38000m),
-                ("Hồng trà nguyên chất", "Trà nguyên chất", 22000m),
-                ("Lục trà lài", "Trà nguyên chất", 22000m),
-                ("Ô Long nguyên chất", "Trà nguyên chất", 25000m),
-                ("Trân châu đen", "Topping", 6000m),
-                ("Trân châu trắng giòn", "Topping", 7000m),
-                ("Thạch phô mai", "Topping", 8000m),
-                ("Kem cheese", "Topping", 10000m)
+                // Trà sữa
+                ("Trà sữa trân châu đường đen", "Trà sữa", 35000m, 1),
+                ("Trà sữa truyền thống", "Trà sữa", 28000m, 1),
+                ("Trà sữa Matcha đậu đỏ", "Trà sữa", 38000m, 1),
+                ("Trà sữa Ô Long nướng", "Trà sữa", 34000m, 1),
+                ("Trà sữa Khoai môn tươi", "Trà sữa", 36000m, 1),
+                ("Trà sữa Socola Bỉ", "Trà sữa", 36000m, 1),
+                ("Trà sữa Hạnh nhân", "Trà sữa", 34000m, 1),
+                ("Trà sữa Thái xanh", "Trà sữa", 30000m, 1),
+
+                // Trà trái cây
+                ("Trà đào cam sả", "Trà trái cây", 35000m, 1),
+                ("Trà vải hoa hồng", "Trà trái cây", 36000m, 1),
+                ("Trà dâu tằm pha lê", "Trà trái cây", 38000m, 1),
+                ("Trà xoài chanh dây", "Trà trái cây", 36000m, 1),
+                ("Trà ổi hồng hạt chia", "Trà trái cây", 35000m, 1),
+                ("Trà tắc mật ong", "Trà trái cây", 28000m, 1),
+                ("Trà mãng cầu xiêm", "Trà trái cây", 40000m, 1),
+                ("Trà bưởi hồng mật ong", "Trà trái cây", 39000m, 0),
+
+                // Trà nguyên chất
+                ("Hồng trà nguyên chất", "Trà nguyên chất", 22000m, 1),
+                ("Lục trà lài", "Trà nguyên chất", 22000m, 1),
+                ("Ô Long nguyên chất", "Trà nguyên chất", 25000m, 1),
+                ("Trà đen Macchiato", "Trà nguyên chất", 32000m, 1),
+                ("Trà xanh hoa nhài", "Trà nguyên chất", 24000m, 1),
+
+                // Topping
+                ("Trân châu đen", "Topping", 6000m, 1),
+                ("Trân châu trắng giòn", "Topping", 7000m, 1),
+                ("Thạch phô mai", "Topping", 8000m, 1),
+                ("Kem cheese", "Topping", 10000m, 1),
+                ("Pudding trứng", "Topping", 8000m, 1),
+                ("Thạch củ năng", "Topping", 7000m, 1),
+                ("Nha đam đường phèn", "Topping", 6000m, 1)
             };
 
             using SqliteTransaction transaction = connection.BeginTransaction();
@@ -133,10 +153,11 @@ namespace QuanLyQuanTraSua.Data
                 insertCmd.Transaction = transaction;
                 insertCmd.CommandText = @"
                     INSERT INTO Products (ProductName, CategoryId, Price, IsAvailable)
-                    VALUES (@ProductName, @CategoryId, @Price, 1);";
+                    VALUES (@ProductName, @CategoryId, @Price, @IsAvailable);";
                 insertCmd.Parameters.AddWithValue("@ProductName", item.Name);
                 insertCmd.Parameters.AddWithValue("@CategoryId", categoryId);
                 insertCmd.Parameters.AddWithValue("@Price", Convert.ToDouble(item.Price));
+                insertCmd.Parameters.AddWithValue("@IsAvailable", item.IsAvailable);
                 insertCmd.ExecuteNonQuery();
             }
             transaction.Commit();
