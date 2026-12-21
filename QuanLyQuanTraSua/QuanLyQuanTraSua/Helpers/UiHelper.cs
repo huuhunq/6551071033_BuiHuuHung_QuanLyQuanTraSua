@@ -158,5 +158,104 @@ namespace QuanLyQuanTraSua.Helpers
 
             dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(252, 250, 247);
         }
+
+        /// <summary>
+        /// Vẽ biểu đồ cột doanh thu dùng chung cho Dashboard và Thống kê.
+        /// </summary>
+        public static void DrawBarChart(Graphics g, Size canvasSize, string[] labels, decimal[] values, string emptyMessage)
+        {
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+
+            int left = 58;
+            int right = canvasSize.Width - 20;
+            int top = 28;
+            int bottom = canvasSize.Height - 38;
+
+            if (right <= left + 40 || bottom <= top + 40) return;
+
+            using Pen gridPen = new Pen(ThemeColors.BorderLight, 1f) { DashStyle = DashStyle.Dot };
+            using Pen axisPen = new Pen(Color.FromArgb(203, 213, 225), 1.4f);
+            using SolidBrush labelBrush = new SolidBrush(ThemeColors.TextSecondary);
+            using SolidBrush valueBrush = new SolidBrush(ThemeColors.PrimaryPurpleDeep);
+            using Font labelFont = new Font("Segoe UI", 8.5F);
+            using Font valueFont = new Font("Segoe UI", 8F, FontStyle.Bold);
+            using StringFormat centerFmt = new StringFormat { Alignment = StringAlignment.Center };
+            using StringFormat rightFmt = new StringFormat { Alignment = StringAlignment.Far, LineAlignment = StringAlignment.Center };
+
+            decimal maxVal = 0;
+            foreach (decimal val in values)
+            {
+                if (val > maxVal) maxVal = val;
+            }
+
+            int gridSteps = 4;
+            for (int i = 0; i <= gridSteps; i++)
+            {
+                int y = bottom - (bottom - top) * i / gridSteps;
+                g.DrawLine(i == 0 ? axisPen : gridPen, left, y, right, y);
+
+                if (maxVal > 0)
+                {
+                    decimal tickVal = maxVal * i / gridSteps;
+                    g.DrawString(FormatCompactCurrency(tickVal), labelFont, labelBrush, left - 8, y, rightFmt);
+                }
+            }
+
+            g.DrawLine(axisPen, left, top, left, bottom);
+
+            int count = Math.Min(labels.Length, values.Length);
+            if (count == 0) return;
+
+            float slotWidth = (float)(right - left) / count;
+            float barWidth = Math.Min(38f, slotWidth * 0.52f);
+
+            using SolidBrush barBrush = new SolidBrush(ThemeColors.PrimaryPurple);
+
+            for (int i = 0; i < count; i++)
+            {
+                float centerX = left + slotWidth * i + slotWidth / 2f;
+                g.DrawString(labels[i], labelFont, labelBrush, centerX, bottom + 10, centerFmt);
+
+                if (maxVal > 0 && values[i] > 0)
+                {
+                    float ratio = (float)(values[i] / maxVal);
+                    float barHeight = Math.Max(6f, (bottom - top) * ratio);
+                    RectangleF barRect = new RectangleF(centerX - barWidth / 2f, bottom - barHeight, barWidth, barHeight);
+                    using GraphicsPath barPath = CreateRoundedPath(Rectangle.Round(barRect), 6);
+                    g.FillPath(barBrush, barPath);
+
+                    g.DrawString(
+                        FormatCompactCurrency(values[i]),
+                        valueFont,
+                        valueBrush,
+                        centerX,
+                        barRect.Top - 16,
+                        centerFmt
+                    );
+                }
+            }
+
+            if (maxVal == 0)
+            {
+                using Font emptyFont = new Font("Segoe UI", 9.5F, FontStyle.Italic);
+                g.DrawString(
+                    emptyMessage,
+                    emptyFont,
+                    labelBrush,
+                    (left + right) / 2f,
+                    (top + bottom) / 2f - 10,
+                    centerFmt
+                );
+            }
+        }
+
+        private static string FormatCompactCurrency(decimal amount)
+        {
+            if (amount >= 1_000_000m)
+                return $"{amount / 1_000_000m:0.#}M";
+            if (amount >= 1_000m)
+                return $"{amount / 1_000m:0.#}k";
+            return $"{amount:N0}";
+        }
     }
 }

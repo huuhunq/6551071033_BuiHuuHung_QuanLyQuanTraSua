@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
+using System.Linq;
 using System.Windows.Forms;
 using QuanLyQuanTraSua.Helpers;
 using QuanLyQuanTraSua.Models;
@@ -16,7 +15,11 @@ namespace QuanLyQuanTraSua.Forms
     public partial class FrmInvoices : Form
     {
         private readonly OrderService _orderService = new OrderService();
+        private readonly StatisticsService _statisticsService = new StatisticsService();
+
         private bool _isLoadingOrders;
+        private string[] _dailyLabels = Array.Empty<string>();
+        private decimal[] _dailyRevenues = Array.Empty<decimal>();
 
         public FrmInvoices(int initialTabIndex = 0)
         {
@@ -80,8 +83,22 @@ namespace QuanLyQuanTraSua.Forms
             dgvOrders.SelectionChanged += dgvOrders_SelectionChanged;
             dgvOrders.CellClick += dgvOrders_CellClick;
             txtSearchOrderId.KeyDown += txtSearchOrderId_KeyDown;
+            tabMain.SelectedIndexChanged += tabMain_SelectedIndexChanged;
 
             LoadOrders();
+            LoadStatistics();
+        }
+
+        private void tabMain_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (tabMain.SelectedTab == tabStatistics)
+            {
+                LoadStatistics();
+            }
+            else if (tabMain.SelectedTab == tabInvoices)
+            {
+                LoadOrders();
+            }
         }
 
         private void LoadOrders()
@@ -145,6 +162,54 @@ namespace QuanLyQuanTraSua.Forms
             finally
             {
                 _isLoadingOrders = false;
+            }
+        }
+
+        private void LoadStatistics()
+        {
+            try
+            {
+                DashboardSummary summary = _statisticsService.GetSummary();
+                lblStatTodayRevenueValue.Text = $"{summary.TodayRevenue:N0} đ";
+                lblStatMonthRevenueValue.Text = $"{summary.MonthRevenue:N0} đ";
+                lblStatTotalOrdersValue.Text = summary.TotalOrders.ToString("N0");
+
+                List<TopProductStat> topProducts = _statisticsService.GetTopSellingProducts(10);
+                if (topProducts.Count > 0)
+                {
+                    TopProductStat best = topProducts[0];
+                    lblStatBestSellerValue.Text = $"{best.ProductName} ({best.TotalQuantity} ly)";
+                }
+                else
+                {
+                    lblStatBestSellerValue.Text = "Chưa có dữ liệu";
+                }
+
+                dgvTopProducts.Rows.Clear();
+                for (int i = 0; i < topProducts.Count; i++)
+                {
+                    TopProductStat item = topProducts[i];
+                    dgvTopProducts.Rows.Add(
+                        i + 1,
+                        item.ProductName,
+                        item.TotalQuantity,
+                        $"{item.TotalRevenue:N0} đ"
+                    );
+                }
+
+                List<DailyRevenuePoint> dailyPoints = _statisticsService.GetRecentDailyRevenues(7);
+                _dailyLabels = dailyPoints.Select(p => p.Label).ToArray();
+                _dailyRevenues = dailyPoints.Select(p => p.Revenue).ToArray();
+                pnlDailyChartCanvas.Invalidate();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Không thể tải thống kê doanh thu.\nChi tiết: {ex.Message}",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
             }
         }
 
@@ -245,36 +310,12 @@ namespace QuanLyQuanTraSua.Forms
 
         private void pnlDailyChartCanvas_Paint(object? sender, PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-
-            int left = 48;
-            int right = pnlDailyChartCanvas.Width - 24;
-            int top = 24;
-            int bottom = pnlDailyChartCanvas.Height - 38;
-
-            if (right <= left + 40 || bottom <= top + 40) return;
-
-            using Pen gridPen = new Pen(ThemeColors.BorderLight, 1f) { DashStyle = DashStyle.Dot };
-            using Pen axisPen = new Pen(Color.FromArgb(203, 213, 225), 1.4f);
-            using SolidBrush textBrush = new SolidBrush(ThemeColors.TextSecondary);
-            using Font emptyFont = new Font("Segoe UI", 9.5F, FontStyle.Italic);
-            using StringFormat centerFmt = new StringFormat { Alignment = StringAlignment.Center };
-
-            for (int i = 0; i <= 4; i++)
-            {
-                int y = bottom - (bottom - top) * i / 4;
-                g.DrawLine(i == 0 ? axisPen : gridPen, left, y, right, y);
-            }
-
-            g.DrawLine(axisPen, left, top, left, bottom);
-            g.DrawString(
-                "Biểu đồ doanh thu theo ngày sẽ hiển thị khi có dữ liệu hóa đơn",
-                emptyFont,
-                textBrush,
-                (left + right) / 2f,
-                (top + bottom) / 2f - 10,
-                centerFmt
+            UiHelper.DrawBarChart(
+                e.Graphics,
+                pnlDailyChartCanvas.ClientSize,
+                _dailyLabels,
+                _dailyRevenues,
+                "Biểu đồ doanh thu theo ngày sẽ hiển thị khi có dữ liệu hóa đơn"
             );
         }
     }
