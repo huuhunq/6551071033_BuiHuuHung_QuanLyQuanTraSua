@@ -24,6 +24,7 @@ namespace QuanLyQuanTraSua.Forms
             dgvOrders = new DataGridView();
             colInvOrderId = new DataGridViewTextBoxColumn();
             colInvCreatedAt = new DataGridViewTextBoxColumn();
+            colInvEmployee = new DataGridViewTextBoxColumn();
             colInvPaymentMethod = new DataGridViewTextBoxColumn();
             colInvTotalAmount = new DataGridViewTextBoxColumn();
             lblOrdersListTitle = new Label();
@@ -36,6 +37,7 @@ namespace QuanLyQuanTraSua.Forms
             colDetailSubTotal = new DataGridViewTextBoxColumn();
             pnlOrderMeta = new Panel();
             lblDetailTotalAmount = new Label();
+            lblDetailEmployee = new Label();
             lblDetailPaymentMethod = new Label();
             lblDetailOrderTime = new Label();
             lblDetailOrderCode = new Label();
@@ -307,7 +309,7 @@ namespace QuanLyQuanTraSua.Forms
             // 
             dgvOrders.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dgvOrders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvOrders.Columns.AddRange(new DataGridViewColumn[] { colInvOrderId, colInvCreatedAt, colInvPaymentMethod, colInvTotalAmount });
+            dgvOrders.Columns.AddRange(new DataGridViewColumn[] { colInvOrderId, colInvCreatedAt, colInvEmployee, colInvPaymentMethod, colInvTotalAmount });
             dgvOrders.Location = new Point(18, 48);
             dgvOrders.Name = "dgvOrders";
             dgvOrders.Size = new Size(476, 421);
@@ -321,13 +323,19 @@ namespace QuanLyQuanTraSua.Forms
             // 
             // colInvCreatedAt
             // 
-            colInvCreatedAt.FillWeight = 115F;
-            colInvCreatedAt.HeaderText = "Thời gian thanh toán";
+            colInvCreatedAt.FillWeight = 105F;
+            colInvCreatedAt.HeaderText = "Thời gian";
             colInvCreatedAt.Name = "colInvCreatedAt";
+            // 
+            // colInvEmployee
+            // 
+            colInvEmployee.FillWeight = 95F;
+            colInvEmployee.HeaderText = "Nhân viên";
+            colInvEmployee.Name = "colInvEmployee";
             // 
             // colInvPaymentMethod
             // 
-            colInvPaymentMethod.FillWeight = 85F;
+            colInvPaymentMethod.FillWeight = 78F;
             colInvPaymentMethod.HeaderText = "Thanh toán";
             colInvPaymentMethod.Name = "colInvPaymentMethod";
             // 
@@ -387,6 +395,7 @@ namespace QuanLyQuanTraSua.Forms
             pnlOrderMeta.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlOrderMeta.BackColor = Color.FromArgb(250, 247, 242);
             pnlOrderMeta.Controls.Add(lblDetailTotalAmount);
+            pnlOrderMeta.Controls.Add(lblDetailEmployee);
             pnlOrderMeta.Controls.Add(lblDetailPaymentMethod);
             pnlOrderMeta.Controls.Add(lblDetailOrderTime);
             pnlOrderMeta.Controls.Add(lblDetailOrderCode);
@@ -401,7 +410,7 @@ namespace QuanLyQuanTraSua.Forms
             lblDetailOrderCode.AutoSize = true;
             lblDetailOrderCode.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblDetailOrderCode.ForeColor = Color.FromArgb(91, 33, 182);
-            lblDetailOrderCode.Location = new Point(12, 12);
+            lblDetailOrderCode.Location = new Point(12, 10);
             lblDetailOrderCode.Name = "lblDetailOrderCode";
             lblDetailOrderCode.Size = new Size(92, 17);
             lblDetailOrderCode.TabIndex = 0;
@@ -412,7 +421,7 @@ namespace QuanLyQuanTraSua.Forms
             lblDetailOrderTime.AutoSize = true;
             lblDetailOrderTime.Font = new Font("Segoe UI", 9F);
             lblDetailOrderTime.ForeColor = Color.FromArgb(75, 85, 99);
-            lblDetailOrderTime.Location = new Point(12, 36);
+            lblDetailOrderTime.Location = new Point(12, 33);
             lblDetailOrderTime.Name = "lblDetailOrderTime";
             lblDetailOrderTime.Size = new Size(76, 15);
             lblDetailOrderTime.TabIndex = 1;
@@ -423,11 +432,23 @@ namespace QuanLyQuanTraSua.Forms
             lblDetailPaymentMethod.AutoSize = true;
             lblDetailPaymentMethod.Font = new Font("Segoe UI", 9F);
             lblDetailPaymentMethod.ForeColor = Color.FromArgb(75, 85, 99);
-            lblDetailPaymentMethod.Location = new Point(12, 58);
+            lblDetailPaymentMethod.Location = new Point(12, 56);
             lblDetailPaymentMethod.Name = "lblDetailPaymentMethod";
             lblDetailPaymentMethod.Size = new Size(86, 15);
             lblDetailPaymentMethod.TabIndex = 2;
             lblDetailPaymentMethod.Text = "Thanh toán: --";
+            // 
+            // lblDetailEmployee
+            // 
+            lblDetailEmployee.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblDetailEmployee.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblDetailEmployee.ForeColor = Color.FromArgb(55, 65, 81);
+            lblDetailEmployee.Location = new Point(196, 54);
+            lblDetailEmployee.Name = "lblDetailEmployee";
+            lblDetailEmployee.Size = new Size(195, 19);
+            lblDetailEmployee.TabIndex = 4;
+            lblDetailEmployee.Text = "NV: --";
+            lblDetailEmployee.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblDetailTotalAmount
             // 
@@ -828,6 +849,7 @@ namespace QuanLyQuanTraSua.Forms
         private DataGridView dgvOrders;
         private DataGridViewTextBoxColumn colInvOrderId;
         private DataGridViewTextBoxColumn colInvCreatedAt;
+        private DataGridViewTextBoxColumn colInvEmployee;
         private DataGridViewTextBoxColumn colInvPaymentMethod;
         private DataGridViewTextBoxColumn colInvTotalAmount;
         private Panel pnlOrderDetailCard;
@@ -836,6 +858,7 @@ namespace QuanLyQuanTraSua.Forms
         private Label lblDetailOrderCode;
         private Label lblDetailOrderTime;
         private Label lblDetailPaymentMethod;
+        private Label lblDetailEmployee;
         private Label lblDetailTotalAmount;
         private DataGridView dgvOrderDetails;
         private DataGridViewTextBoxColumn colDetailProductName;

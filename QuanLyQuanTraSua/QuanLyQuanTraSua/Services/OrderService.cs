@@ -64,13 +64,17 @@ namespace QuanLyQuanTraSua.Services
                 {
                     insertOrderCmd.Transaction = transaction;
                     insertOrderCmd.CommandText = @"
-                        INSERT INTO Orders (CreatedAt, TotalAmount, PaymentMethod)
-                        VALUES (@CreatedAt, @TotalAmount, @PaymentMethod);
+                        INSERT INTO Orders (CreatedAt, TotalAmount, PaymentMethod, EmployeeId)
+                        VALUES (@CreatedAt, @TotalAmount, @PaymentMethod, @EmployeeId);
                         SELECT last_insert_rowid();";
 
                     insertOrderCmd.Parameters.AddWithValue("@CreatedAt", order.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss"));
                     insertOrderCmd.Parameters.AddWithValue("@TotalAmount", Convert.ToDouble(order.TotalAmount));
                     insertOrderCmd.Parameters.AddWithValue("@PaymentMethod", order.PaymentMethod ?? "Tiền mặt");
+                    insertOrderCmd.Parameters.AddWithValue(
+                        "@EmployeeId",
+                        order.EmployeeId.HasValue && order.EmployeeId.Value > 0 ? order.EmployeeId.Value : DBNull.Value
+                    );
 
                     object? idResult = insertOrderCmd.ExecuteScalar();
                     order.OrderId = Convert.ToInt32(idResult);
@@ -110,22 +114,17 @@ namespace QuanLyQuanTraSua.Services
             using SqliteConnection connection = DatabaseHelper.GetConnection();
             using SqliteCommand command = connection.CreateCommand();
             command.CommandText = @"
-                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
-                FROM Orders
-                WHERE OrderId = @OrderId;";
+                SELECT o.OrderId, o.CreatedAt, o.TotalAmount, IFNULL(o.PaymentMethod, 'Tiền mặt'),
+                       o.EmployeeId, IFNULL(e.EmployeeName, 'Chưa ghi nhận')
+                FROM Orders o
+                LEFT JOIN Employees e ON o.EmployeeId = e.EmployeeId
+                WHERE o.OrderId = @OrderId;";
             command.Parameters.AddWithValue("@OrderId", orderId);
 
             using SqliteDataReader reader = command.ExecuteReader();
             if (!reader.Read()) return null;
 
-            DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
-            return new Order
-            {
-                OrderId = reader.GetInt32(0),
-                CreatedAt = createdAt,
-                TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
-                PaymentMethod = reader.GetString(3)
-            };
+            return ReadOrder(reader);
         }
 
         public List<OrderDetail> GetOrderDetails(int orderId)
@@ -172,8 +171,10 @@ namespace QuanLyQuanTraSua.Services
             using SqliteCommand command = connection.CreateCommand();
 
             string sql = @"
-                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
-                FROM Orders
+                SELECT o.OrderId, o.CreatedAt, o.TotalAmount, IFNULL(o.PaymentMethod, 'Tiền mặt'),
+                       o.EmployeeId, IFNULL(e.EmployeeName, 'Chưa ghi nhận')
+                FROM Orders o
+                LEFT JOIN Employees e ON o.EmployeeId = e.EmployeeId
                 WHERE 1 = 1";
 
             if (!string.IsNullOrWhiteSpace(searchCodeOrId))
@@ -186,7 +187,7 @@ namespace QuanLyQuanTraSua.Services
 
                 if (int.TryParse(normalized, out int parsedOrderId) && parsedOrderId > 0)
                 {
-                    sql += " AND OrderId = @OrderId";
+                    sql += " AND o.OrderId = @OrderId";
                     command.Parameters.AddWithValue("@OrderId", parsedOrderId);
                 }
                 else
@@ -197,30 +198,23 @@ namespace QuanLyQuanTraSua.Services
 
             if (fromDate.HasValue)
             {
-                sql += " AND CreatedAt >= @FromDate";
+                sql += " AND o.CreatedAt >= @FromDate";
                 command.Parameters.AddWithValue("@FromDate", fromDate.Value.Date.ToString("yyyy-MM-dd 00:00:00"));
             }
 
             if (toDate.HasValue)
             {
-                sql += " AND CreatedAt <= @ToDate";
+                sql += " AND o.CreatedAt <= @ToDate";
                 command.Parameters.AddWithValue("@ToDate", toDate.Value.Date.ToString("yyyy-MM-dd 23:59:59"));
             }
 
-            sql += " ORDER BY OrderId DESC;";
+            sql += " ORDER BY o.OrderId DESC;";
             command.CommandText = sql;
 
             using SqliteDataReader reader = command.ExecuteReader();
             while (reader.Read())
             {
-                DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
-                orders.Add(new Order
-                {
-                    OrderId = reader.GetInt32(0),
-                    CreatedAt = createdAt,
-                    TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
-                    PaymentMethod = reader.GetString(3)
-                });
+                orders.Add(ReadOrder(reader));
             }
 
             return orders;
@@ -236,26 +230,35 @@ namespace QuanLyQuanTraSua.Services
             using SqliteConnection connection = DatabaseHelper.GetConnection();
             using SqliteCommand command = connection.CreateCommand();
             command.CommandText = @"
-                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
-                FROM Orders
-                ORDER BY OrderId DESC
+                SELECT o.OrderId, o.CreatedAt, o.TotalAmount, IFNULL(o.PaymentMethod, 'Tiền mặt'),
+                       o.EmployeeId, IFNULL(e.EmployeeName, 'Chưa ghi nhận')
+                FROM Orders o
+                LEFT JOIN Employees e ON o.EmployeeId = e.EmployeeId
+                ORDER BY o.OrderId DESC
                 LIMIT @Limit;";
             command.Parameters.AddWithValue("@Limit", limit);
 
             using SqliteDataReader reader = command.ExecuteReader();
             while (reader.Read())
             {
-                DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
-                orders.Add(new Order
-                {
-                    OrderId = reader.GetInt32(0),
-                    CreatedAt = createdAt,
-                    TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
-                    PaymentMethod = reader.GetString(3)
-                });
+                orders.Add(ReadOrder(reader));
             }
 
             return orders;
+        }
+
+        private static Order ReadOrder(SqliteDataReader reader)
+        {
+            DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
+            return new Order
+            {
+                OrderId = reader.GetInt32(0),
+                CreatedAt = createdAt,
+                TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
+                PaymentMethod = reader.GetString(3),
+                EmployeeId = reader.IsDBNull(4) ? null : reader.GetInt32(4),
+                EmployeeName = reader.GetString(5)
+            };
         }
     }
 }

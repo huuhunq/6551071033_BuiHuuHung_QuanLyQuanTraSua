@@ -141,6 +141,7 @@ namespace QuanLyQuanTraSua.Forms
                     int idx = dgvOrders.Rows.Add(
                         order.OrderCode,
                         order.CreatedAt.ToString("dd/MM/yyyy HH:mm:ss"),
+                        order.EmployeeName,
                         order.PaymentMethod,
                         $"{order.TotalAmount:N0} đ"
                     );
@@ -232,6 +233,7 @@ namespace QuanLyQuanTraSua.Forms
                 lblDetailOrderCode.Text = $"Mã hóa đơn: {order.OrderCode}";
                 lblDetailOrderTime.Text = $"Thời gian: {order.CreatedAt:dd/MM/yyyy HH:mm:ss}";
                 lblDetailPaymentMethod.Text = $"Thanh toán: {order.PaymentMethod}";
+                lblDetailEmployee.Text = $"NV: {order.EmployeeName}";
                 lblDetailTotalAmount.Text = $"Tổng: {order.TotalAmount:N0} đ";
 
                 List<OrderDetail> details = _orderService.GetOrderDetails(order.OrderId);
@@ -266,6 +268,7 @@ namespace QuanLyQuanTraSua.Forms
             lblDetailOrderCode.Text = "Mã hóa đơn: --";
             lblDetailOrderTime.Text = "Thời gian: --";
             lblDetailPaymentMethod.Text = "Thanh toán: --";
+            lblDetailEmployee.Text = "NV: --";
             lblDetailTotalAmount.Text = "Tổng: 0 đ";
             dgvOrderDetails.Rows.Clear();
         }
@@ -349,7 +352,7 @@ namespace QuanLyQuanTraSua.Forms
             try
             {
                 StringBuilder sb = new StringBuilder();
-                sb.AppendLine("MaHoaDon,ThoiGianThanhToan,PhuongThuc,TongTien");
+                sb.AppendLine("MaHoaDon,ThoiGianThanhToan,NhanVienBan,PhuongThuc,TongTien");
 
                 decimal grandTotal = 0m;
                 foreach (DataGridViewRow row in dgvOrders.Rows)
@@ -358,11 +361,11 @@ namespace QuanLyQuanTraSua.Forms
                     {
                         grandTotal += order.TotalAmount;
                         sb.AppendLine(
-                            $"\"{order.OrderCode}\",\"{order.CreatedAt:dd/MM/yyyy HH:mm:ss}\",\"{order.PaymentMethod.Replace("\"", "\"\"")}\",{order.TotalAmount:0}"
+                            $"\"{order.OrderCode}\",\"{order.CreatedAt:dd/MM/yyyy HH:mm:ss}\",\"{order.EmployeeName.Replace("\"", "\"\"")}\",\"{order.PaymentMethod.Replace("\"", "\"\"")}\",{order.TotalAmount:0}"
                         );
                     }
                 }
-                sb.AppendLine($"\"TONG CONG\",\"\",\"\",{grandTotal:0}");
+                sb.AppendLine($"\"TONG CONG\",\"\",\"\",\"\",{grandTotal:0}");
 
                 File.WriteAllText(sfd.FileName, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
 

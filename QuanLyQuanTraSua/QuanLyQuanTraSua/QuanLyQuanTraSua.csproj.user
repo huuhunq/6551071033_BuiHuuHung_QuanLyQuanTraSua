@@ -4,6 +4,9 @@
     <Compile Update="Forms\FrmDashboard.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Forms\FrmEmployees.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Forms\FrmInvoices.cs">
       <SubType>Form</SubType>
     </Compile>

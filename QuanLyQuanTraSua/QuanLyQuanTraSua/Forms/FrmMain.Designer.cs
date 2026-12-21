@@ -36,6 +36,7 @@ namespace QuanLyQuanTraSua.Forms
             btnNavStatistics = new Button();
             btnNavInvoices = new Button();
             btnNavSales = new Button();
+            btnNavEmployees = new Button();
             btnNavProducts = new Button();
             btnNavDashboard = new Button();
             pnlBrand = new Panel();
@@ -119,6 +120,7 @@ namespace QuanLyQuanTraSua.Forms
             pnlNavMenu.Controls.Add(btnNavStatistics);
             pnlNavMenu.Controls.Add(btnNavInvoices);
             pnlNavMenu.Controls.Add(btnNavSales);
+            pnlNavMenu.Controls.Add(btnNavEmployees);
             pnlNavMenu.Controls.Add(btnNavProducts);
             pnlNavMenu.Controls.Add(btnNavDashboard);
             pnlNavMenu.Dock = DockStyle.Fill;
@@ -165,6 +167,25 @@ namespace QuanLyQuanTraSua.Forms
             btnNavProducts.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnNavProducts.UseVisualStyleBackColor = true;
             btnNavProducts.Click += btnNavProducts_Click;
+            // 
+            // btnNavEmployees
+            // 
+            btnNavEmployees.Dock = DockStyle.Top;
+            btnNavEmployees.FlatAppearance.BorderSize = 0;
+            btnNavEmployees.FlatStyle = FlatStyle.Flat;
+            btnNavEmployees.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnNavEmployees.ForeColor = Color.White;
+            btnNavEmployees.ImageAlign = ContentAlignment.MiddleLeft;
+            btnNavEmployees.Location = new Point(0, 108);
+            btnNavEmployees.Name = "btnNavEmployees";
+            btnNavEmployees.Padding = new Padding(14, 0, 10, 0);
+            btnNavEmployees.Size = new Size(217, 48);
+            btnNavEmployees.TabIndex = 2;
+            btnNavEmployees.Text = "  Nhân viên";
+            btnNavEmployees.TextAlign = ContentAlignment.MiddleLeft;
+            btnNavEmployees.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnNavEmployees.UseVisualStyleBackColor = true;
+            btnNavEmployees.Click += btnNavEmployees_Click;
             // 
             // btnNavSales
             // 
@@ -363,6 +384,7 @@ namespace QuanLyQuanTraSua.Forms
         private Panel pnlNavMenu;
         private Button btnNavDashboard;
         private Button btnNavProducts;
+        private Button btnNavEmployees;
         private Button btnNavSales;
         private Button btnNavInvoices;
         private Button btnNavStatistics;

@@ -27,6 +27,8 @@ namespace QuanLyQuanTraSua.Forms
             txtSearchMenu = new TextBox();
             lblMenuTitle = new Label();
             pnlCartCard = new Panel();
+            cboSalesEmployee = new ComboBox();
+            lblSalesEmployee = new Label();
             btnPrintReceipt = new Button();
             btnCheckout = new Button();
             pnlPaymentSummary = new Panel();
@@ -186,6 +188,8 @@ namespace QuanLyQuanTraSua.Forms
             // pnlCartCard
             // 
             pnlCartCard.BackColor = Color.White;
+            pnlCartCard.Controls.Add(cboSalesEmployee);
+            pnlCartCard.Controls.Add(lblSalesEmployee);
             pnlCartCard.Controls.Add(btnPrintReceipt);
             pnlCartCard.Controls.Add(btnCheckout);
             pnlCartCard.Controls.Add(pnlPaymentSummary);
@@ -207,9 +211,32 @@ namespace QuanLyQuanTraSua.Forms
             lblCartTitle.ForeColor = Color.FromArgb(31, 41, 55);
             lblCartTitle.Location = new Point(20, 18);
             lblCartTitle.Name = "lblCartTitle";
-            lblCartTitle.Size = new Size(185, 21);
+            lblCartTitle.Size = new Size(78, 21);
             lblCartTitle.TabIndex = 0;
-            lblCartTitle.Text = "Giỏ hàng & Thanh toán";
+            lblCartTitle.Text = "Giỏ hàng";
+            // 
+            // lblSalesEmployee
+            // 
+            lblSalesEmployee.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblSalesEmployee.AutoSize = true;
+            lblSalesEmployee.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblSalesEmployee.ForeColor = Color.FromArgb(91, 33, 182);
+            lblSalesEmployee.Location = new Point(156, 20);
+            lblSalesEmployee.Name = "lblSalesEmployee";
+            lblSalesEmployee.Size = new Size(34, 15);
+            lblSalesEmployee.TabIndex = 6;
+            lblSalesEmployee.Text = "NV:";
+            // 
+            // cboSalesEmployee
+            // 
+            cboSalesEmployee.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            cboSalesEmployee.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboSalesEmployee.Font = new Font("Segoe UI", 9F);
+            cboSalesEmployee.FormattingEnabled = true;
+            cboSalesEmployee.Location = new Point(192, 16);
+            cboSalesEmployee.Name = "cboSalesEmployee";
+            cboSalesEmployee.Size = new Size(200, 23);
+            cboSalesEmployee.TabIndex = 7;
             // 
             // dgvCart
             // 
@@ -610,6 +637,8 @@ namespace QuanLyQuanTraSua.Forms
         private Label lblMenuEmptyHint;
         private Panel pnlCartCard;
         private Label lblCartTitle;
+        private Label lblSalesEmployee;
+        private ComboBox cboSalesEmployee;
         private DataGridView dgvCart;
         private DataGridViewTextBoxColumn colCartProductId;
         private DataGridViewTextBoxColumn colCartProductName;

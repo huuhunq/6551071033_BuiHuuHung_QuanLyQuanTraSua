@@ -13,7 +13,9 @@ namespace QuanLyQuanTraSua.Data
         {
             using SqliteConnection connection = DatabaseHelper.GetConnection();
             CreateTables(connection);
+            EnsureOrdersEmployeeColumn(connection);
             SeedCategories(connection);
+            SeedEmployees(connection);
             SeedProducts(connection);
         }
 
@@ -23,6 +25,14 @@ namespace QuanLyQuanTraSua.Data
                 CREATE TABLE IF NOT EXISTS Categories (
                     CategoryId INTEGER PRIMARY KEY AUTOINCREMENT,
                     CategoryName TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS Employees (
+                    EmployeeId INTEGER PRIMARY KEY AUTOINCREMENT,
+                    EmployeeName TEXT NOT NULL,
+                    Phone TEXT,
+                    Role TEXT NOT NULL DEFAULT 'Thu ngân',
+                    IsActive INTEGER DEFAULT 1
                 );
 
                 CREATE TABLE IF NOT EXISTS Products (
@@ -38,7 +48,9 @@ namespace QuanLyQuanTraSua.Data
                     OrderId INTEGER PRIMARY KEY AUTOINCREMENT,
                     CreatedAt TEXT NOT NULL,
                     TotalAmount REAL NOT NULL,
-                    PaymentMethod TEXT
+                    PaymentMethod TEXT,
+                    EmployeeId INTEGER,
+                    FOREIGN KEY (EmployeeId) REFERENCES Employees(EmployeeId)
                 );
 
                 CREATE TABLE IF NOT EXISTS OrderDetails (
@@ -55,6 +67,65 @@ namespace QuanLyQuanTraSua.Data
             using SqliteCommand command = connection.CreateCommand();
             command.CommandText = sql;
             command.ExecuteNonQuery();
+        }
+
+        /// <summary>
+        /// Bổ sung cột EmployeeId cho bảng Orders nếu cơ sở dữ liệu cũ chưa có cột này.
+        /// </summary>
+        private static void EnsureOrdersEmployeeColumn(SqliteConnection connection)
+        {
+            bool hasEmployeeId = false;
+            using (SqliteCommand checkCmd = connection.CreateCommand())
+            {
+                checkCmd.CommandText = "PRAGMA table_info(Orders);";
+                using SqliteDataReader reader = checkCmd.ExecuteReader();
+                while (reader.Read())
+                {
+                    if (string.Equals(reader.GetString(1), "EmployeeId", StringComparison.OrdinalIgnoreCase))
+                    {
+                        hasEmployeeId = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!hasEmployeeId)
+            {
+                using SqliteCommand alterCmd = connection.CreateCommand();
+                alterCmd.CommandText = "ALTER TABLE Orders ADD COLUMN EmployeeId INTEGER REFERENCES Employees(EmployeeId);";
+                alterCmd.ExecuteNonQuery();
+            }
+        }
+
+        private static void SeedEmployees(SqliteConnection connection)
+        {
+            using SqliteCommand checkCmd = connection.CreateCommand();
+            checkCmd.CommandText = "SELECT COUNT(*) FROM Employees;";
+            long count = Convert.ToInt64(checkCmd.ExecuteScalar());
+            if (count > 0) return;
+
+            (string Name, string Phone, string Role)[] defaultEmployees =
+            {
+                ("Bùi Hữu Hưng", "0901234567", "Quản lý"),
+                ("Nguyễn Minh Anh", "0912345678", "Thu ngân"),
+                ("Trần Hoàng Nam", "0923456789", "Pha chế"),
+                ("Lê Thảo Vy", "0934567890", "Thu ngân")
+            };
+
+            using SqliteTransaction transaction = connection.BeginTransaction();
+            foreach (var emp in defaultEmployees)
+            {
+                using SqliteCommand insertCmd = connection.CreateCommand();
+                insertCmd.Transaction = transaction;
+                insertCmd.CommandText = @"
+                    INSERT INTO Employees (EmployeeName, Phone, Role, IsActive)
+                    VALUES (@Name, @Phone, @Role, 1);";
+                insertCmd.Parameters.AddWithValue("@Name", emp.Name);
+                insertCmd.Parameters.AddWithValue("@Phone", emp.Phone);
+                insertCmd.Parameters.AddWithValue("@Role", emp.Role);
+                insertCmd.ExecuteNonQuery();
+            }
+            transaction.Commit();
         }
 
         private static void SeedCategories(SqliteConnection connection)

@@ -8,6 +8,7 @@ namespace QuanLyQuanTraSua.Helpers
         BobaCup,
         Home,
         Products,
+        Employees,
         SalesCart,
         Invoices,
         Statistics,
@@ -78,6 +79,11 @@ namespace QuanLyQuanTraSua.Helpers
                     g.DrawLine(pen, 4 * s, 10.5f * s, 20 * s, 10.5f * s);
                     g.DrawLine(pen, 9 * s, 4 * s, 9 * s, 6 * s);
                     g.DrawLine(pen, 15 * s, 4 * s, 15 * s, 6 * s);
+                    break;
+
+                case AppIconType.Employees:
+                    g.DrawEllipse(pen, 8 * s, 4 * s, 8 * s, 8 * s);
+                    g.DrawArc(pen, 4 * s, 13 * s, 16 * s, 12 * s, 180, 180);
                     break;
 
                 case AppIconType.SalesCart:

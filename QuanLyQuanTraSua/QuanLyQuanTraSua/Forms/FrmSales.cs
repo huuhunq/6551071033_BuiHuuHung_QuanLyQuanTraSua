@@ -16,6 +16,7 @@ namespace QuanLyQuanTraSua.Forms
     {
         private readonly ProductService _productService = new ProductService();
         private readonly OrderService _orderService = new OrderService();
+        private readonly EmployeeService _employeeService = new EmployeeService();
         private readonly List<OrderDetail> _cartItems = new List<OrderDetail>();
 
         private decimal _currentTotalAmount = 0m;
@@ -86,9 +87,33 @@ namespace QuanLyQuanTraSua.Forms
             cboPaymentMethod.SelectedIndexChanged += cboPaymentMethod_SelectedIndexChanged;
 
             LoadCategories();
+            LoadActiveEmployees();
             cboPaymentMethod.SelectedIndex = 0;
             LoadMenuProducts();
             UpdateChangeDisplay();
+        }
+
+        private void LoadActiveEmployees()
+        {
+            try
+            {
+                List<Employee> employees = _employeeService.GetEmployees(onlyActive: true);
+                cboSalesEmployee.Items.Clear();
+                foreach (Employee emp in employees)
+                {
+                    cboSalesEmployee.Items.Add(emp);
+                }
+
+                cboSalesEmployee.DisplayMember = nameof(Employee.DisplayLabel);
+                if (cboSalesEmployee.Items.Count > 0)
+                {
+                    cboSalesEmployee.SelectedIndex = 0;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Không thể tải danh sách nhân viên.\nChi tiết: {ex.Message}", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void LoadCategories()
@@ -486,11 +511,21 @@ namespace QuanLyQuanTraSua.Forms
 
             try
             {
+                Employee? selectedEmp = cboSalesEmployee.SelectedItem as Employee;
+                if (cboSalesEmployee.Items.Count > 0 && selectedEmp == null)
+                {
+                    MessageBox.Show("Vui lòng chọn nhân viên bán hàng.", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    cboSalesEmployee.Focus();
+                    return;
+                }
+
                 Order newOrder = new Order
                 {
                     CreatedAt = DateTime.Now,
                     TotalAmount = _currentTotalAmount,
-                    PaymentMethod = paymentMethod
+                    PaymentMethod = paymentMethod,
+                    EmployeeId = selectedEmp?.EmployeeId,
+                    EmployeeName = selectedEmp?.EmployeeName ?? "Chưa ghi nhận"
                 };
 
                 List<OrderDetail> detailsSnapshot = _cartItems.Select(item => new OrderDetail
@@ -515,6 +550,7 @@ namespace QuanLyQuanTraSua.Forms
                 DialogResult printChoice = MessageBox.Show(
                     $"Thanh toán thành công!\n\n" +
                     $"Mã hóa đơn: {newOrder.OrderCode}\n" +
+                    $"Nhân viên bán: {newOrder.EmployeeName}\n" +
                     $"Thời gian: {newOrder.CreatedAt:dd/MM/yyyy HH:mm:ss}\n" +
                     $"Tổng tiền: {newOrder.TotalAmount:N0} đ\n" +
                     $"Tiền thừa: {changeAmount:N0} đ\n\n" +

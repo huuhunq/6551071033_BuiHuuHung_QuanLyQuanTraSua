@@ -11,6 +11,8 @@ namespace QuanLyQuanTraSua.Models
         public DateTime CreatedAt { get; set; }
         public decimal TotalAmount { get; set; }
         public string PaymentMethod { get; set; } = "Tiền mặt";
+        public int? EmployeeId { get; set; }
+        public string EmployeeName { get; set; } = string.Empty;
 
         public string OrderCode => $"HD{OrderId:D4}";
     }

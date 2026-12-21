@@ -87,7 +87,7 @@ namespace QuanLyQuanTraSua.Forms
                     dgvRecentOrders.Rows.Add(
                         order.OrderCode,
                         order.CreatedAt.ToString("dd/MM/yyyy HH:mm"),
-                        order.PaymentMethod,
+                        order.EmployeeName,
                         $"{order.TotalAmount:N0} đ"
                     );
                 }

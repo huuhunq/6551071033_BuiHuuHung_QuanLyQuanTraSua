@@ -49,6 +49,11 @@ namespace QuanLyQuanTraSua.Helpers
                 y += 20;
                 g.DrawString($"Thời gian: {order.CreatedAt:dd/MM/yyyy HH:mm:ss}", subFont, Brushes.Black, left, y);
                 y += 20;
+                if (!string.IsNullOrWhiteSpace(order.EmployeeName))
+                {
+                    g.DrawString($"Nhân viên: {order.EmployeeName}", subFont, Brushes.Black, left, y);
+                    y += 20;
+                }
                 g.DrawString($"Thanh toán: {order.PaymentMethod}", subFont, Brushes.Black, left, y);
                 y += 24;
 

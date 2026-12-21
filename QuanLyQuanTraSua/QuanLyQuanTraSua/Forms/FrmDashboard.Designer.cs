@@ -436,7 +436,7 @@ namespace QuanLyQuanTraSua.Forms
             // colPaymentMethod
             // 
             colPaymentMethod.FillWeight = 85F;
-            colPaymentMethod.HeaderText = "Thanh toán";
+            colPaymentMethod.HeaderText = "Nhân viên";
             colPaymentMethod.Name = "colPaymentMethod";
             // 
             // colTotalAmount

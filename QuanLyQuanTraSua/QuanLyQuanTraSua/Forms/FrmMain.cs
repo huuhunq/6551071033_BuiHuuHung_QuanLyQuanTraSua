@@ -40,6 +40,7 @@ namespace QuanLyQuanTraSua.Forms
             // Áp dụng bo góc và hiệu ứng cho 5 nút Sidebar
             ConfigureNavButton(btnNavDashboard, AppIconType.Home);
             ConfigureNavButton(btnNavProducts, AppIconType.Products);
+            ConfigureNavButton(btnNavEmployees, AppIconType.Employees);
             ConfigureNavButton(btnNavSales, AppIconType.SalesCart);
             ConfigureNavButton(btnNavInvoices, AppIconType.Invoices);
             ConfigureNavButton(btnNavStatistics, AppIconType.Statistics);
@@ -93,6 +94,7 @@ namespace QuanLyQuanTraSua.Forms
             {
                 btnNavDashboard,
                 btnNavProducts,
+                btnNavEmployees,
                 btnNavSales,
                 btnNavInvoices,
                 btnNavStatistics
@@ -177,6 +179,16 @@ namespace QuanLyQuanTraSua.Forms
                 "Quản lý sản phẩm",
                 "Thêm, sửa, xóa, lọc danh mục và cập nhật trạng thái món",
                 btnNavProducts
+            );
+        }
+
+        private void btnNavEmployees_Click(object? sender, EventArgs e)
+        {
+            LoadChildForm(
+                new FrmEmployees(),
+                "Quản lý nhân viên",
+                "Thêm, sửa, xóa và phân công nhân viên bán hàng",
+                btnNavEmployees
             );
         }
 
