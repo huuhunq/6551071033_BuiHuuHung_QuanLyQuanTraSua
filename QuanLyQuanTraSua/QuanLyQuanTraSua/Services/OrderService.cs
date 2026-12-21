@@ -160,5 +160,102 @@ namespace QuanLyQuanTraSua.Services
 
             return details;
         }
+
+        /// <summary>
+        /// Lấy danh sách hóa đơn có hỗ trợ tìm theo mã hóa đơn (VD: HD0001 hoặc 1) và lọc theo khoảng ngày.
+        /// </summary>
+        public List<Order> GetOrders(string? searchCodeOrId = null, DateTime? fromDate = null, DateTime? toDate = null)
+        {
+            List<Order> orders = new List<Order>();
+
+            using SqliteConnection connection = DatabaseHelper.GetConnection();
+            using SqliteCommand command = connection.CreateCommand();
+
+            string sql = @"
+                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
+                FROM Orders
+                WHERE 1 = 1";
+
+            if (!string.IsNullOrWhiteSpace(searchCodeOrId))
+            {
+                string normalized = searchCodeOrId.Trim();
+                if (normalized.StartsWith("HD", StringComparison.OrdinalIgnoreCase))
+                {
+                    normalized = normalized.Substring(2).Trim();
+                }
+
+                if (int.TryParse(normalized, out int parsedOrderId) && parsedOrderId > 0)
+                {
+                    sql += " AND OrderId = @OrderId";
+                    command.Parameters.AddWithValue("@OrderId", parsedOrderId);
+                }
+                else
+                {
+                    sql += " AND 1 = 0";
+                }
+            }
+
+            if (fromDate.HasValue)
+            {
+                sql += " AND CreatedAt >= @FromDate";
+                command.Parameters.AddWithValue("@FromDate", fromDate.Value.Date.ToString("yyyy-MM-dd 00:00:00"));
+            }
+
+            if (toDate.HasValue)
+            {
+                sql += " AND CreatedAt <= @ToDate";
+                command.Parameters.AddWithValue("@ToDate", toDate.Value.Date.ToString("yyyy-MM-dd 23:59:59"));
+            }
+
+            sql += " ORDER BY OrderId DESC;";
+            command.CommandText = sql;
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
+                orders.Add(new Order
+                {
+                    OrderId = reader.GetInt32(0),
+                    CreatedAt = createdAt,
+                    TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
+                    PaymentMethod = reader.GetString(3)
+                });
+            }
+
+            return orders;
+        }
+
+        /// <summary>
+        /// Lấy N hóa đơn gần nhất (mặc định 5 hóa đơn) để hiển thị trên Dashboard.
+        /// </summary>
+        public List<Order> GetRecentOrders(int limit = 5)
+        {
+            List<Order> orders = new List<Order>();
+
+            using SqliteConnection connection = DatabaseHelper.GetConnection();
+            using SqliteCommand command = connection.CreateCommand();
+            command.CommandText = @"
+                SELECT OrderId, CreatedAt, TotalAmount, IFNULL(PaymentMethod, 'Tiền mặt')
+                FROM Orders
+                ORDER BY OrderId DESC
+                LIMIT @Limit;";
+            command.Parameters.AddWithValue("@Limit", limit);
+
+            using SqliteDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                DateTime.TryParse(reader.GetString(1), out DateTime createdAt);
+                orders.Add(new Order
+                {
+                    OrderId = reader.GetInt32(0),
+                    CreatedAt = createdAt,
+                    TotalAmount = Convert.ToDecimal(reader.GetDouble(2)),
+                    PaymentMethod = reader.GetString(3)
+                });
+            }
+
+            return orders;
+        }
     }
 }

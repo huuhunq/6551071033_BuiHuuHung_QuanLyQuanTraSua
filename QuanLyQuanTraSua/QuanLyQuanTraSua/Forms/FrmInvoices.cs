@@ -1,8 +1,11 @@
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using QuanLyQuanTraSua.Helpers;
+using QuanLyQuanTraSua.Models;
+using QuanLyQuanTraSua.Services;
 
 namespace QuanLyQuanTraSua.Forms
 {
@@ -12,6 +15,9 @@ namespace QuanLyQuanTraSua.Forms
     /// </summary>
     public partial class FrmInvoices : Form
     {
+        private readonly OrderService _orderService = new OrderService();
+        private bool _isLoadingOrders;
+
         public FrmInvoices(int initialTabIndex = 0)
         {
             InitializeComponent();
@@ -23,6 +29,7 @@ namespace QuanLyQuanTraSua.Forms
             if (!UiHelper.IsDesignMode())
             {
                 ApplyUiStyles();
+                Load += FrmInvoices_Load;
             }
         }
 
@@ -63,6 +70,153 @@ namespace QuanLyQuanTraSua.Forms
             colTopRevenue.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         }
 
+        private void FrmInvoices_Load(object? sender, EventArgs e)
+        {
+            if (UiHelper.IsDesignMode()) return;
+
+            dtpFromDate.Value = DateTime.Today;
+            dtpToDate.Value = DateTime.Today;
+
+            dgvOrders.SelectionChanged += dgvOrders_SelectionChanged;
+            dgvOrders.CellClick += dgvOrders_CellClick;
+            txtSearchOrderId.KeyDown += txtSearchOrderId_KeyDown;
+
+            LoadOrders();
+        }
+
+        private void LoadOrders()
+        {
+            if (chkFilterDate.Checked && dtpFromDate.Value.Date > dtpToDate.Value.Date)
+            {
+                MessageBox.Show(
+                    "Ngày bắt đầu không được lớn hơn ngày kết thúc.",
+                    "Khoảng ngày không hợp lệ",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
+            try
+            {
+                _isLoadingOrders = true;
+
+                string keyword = txtSearchOrderId.Text.Trim();
+                DateTime? fromDate = chkFilterDate.Checked ? dtpFromDate.Value.Date : null;
+                DateTime? toDate = chkFilterDate.Checked ? dtpToDate.Value.Date : null;
+
+                List<Order> orders = _orderService.GetOrders(keyword, fromDate, toDate);
+
+                dgvOrders.Rows.Clear();
+                foreach (Order order in orders)
+                {
+                    int idx = dgvOrders.Rows.Add(
+                        order.OrderCode,
+                        order.CreatedAt.ToString("dd/MM/yyyy HH:mm:ss"),
+                        order.PaymentMethod,
+                        $"{order.TotalAmount:N0} đ"
+                    );
+                    dgvOrders.Rows[idx].Tag = order;
+                }
+
+                if (dgvOrders.Rows.Count > 0)
+                {
+                    dgvOrders.Rows[0].Selected = true;
+                    dgvOrders.CurrentCell = dgvOrders.Rows[0].Cells[0];
+                    if (dgvOrders.Rows[0].Tag is Order firstOrder)
+                    {
+                        LoadOrderDetail(firstOrder);
+                    }
+                }
+                else
+                {
+                    ClearOrderDetail();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Không thể tải danh sách hóa đơn.\nChi tiết: {ex.Message}",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+            finally
+            {
+                _isLoadingOrders = false;
+            }
+        }
+
+        private void LoadOrderDetail(Order order)
+        {
+            try
+            {
+                lblDetailOrderCode.Text = $"Mã hóa đơn: {order.OrderCode}";
+                lblDetailOrderTime.Text = $"Thời gian: {order.CreatedAt:dd/MM/yyyy HH:mm:ss}";
+                lblDetailPaymentMethod.Text = $"Thanh toán: {order.PaymentMethod}";
+                lblDetailTotalAmount.Text = $"Tổng: {order.TotalAmount:N0} đ";
+
+                List<OrderDetail> details = _orderService.GetOrderDetails(order.OrderId);
+                dgvOrderDetails.Rows.Clear();
+
+                foreach (OrderDetail item in details)
+                {
+                    dgvOrderDetails.Rows.Add(
+                        item.ProductName,
+                        $"{item.UnitPrice:N0} đ",
+                        item.Quantity,
+                        $"{item.SubTotal:N0} đ"
+                    );
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Không thể tải chi tiết hóa đơn.\nChi tiết: {ex.Message}",
+                    "Lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error
+                );
+            }
+        }
+
+        private void ClearOrderDetail()
+        {
+            lblDetailOrderCode.Text = "Mã hóa đơn: --";
+            lblDetailOrderTime.Text = "Thời gian: --";
+            lblDetailPaymentMethod.Text = "Thanh toán: --";
+            lblDetailTotalAmount.Text = "Tổng: 0 đ";
+            dgvOrderDetails.Rows.Clear();
+        }
+
+        private void dgvOrders_SelectionChanged(object? sender, EventArgs e)
+        {
+            if (_isLoadingOrders || dgvOrders.CurrentRow == null) return;
+            if (dgvOrders.CurrentRow.Tag is Order order)
+            {
+                LoadOrderDetail(order);
+            }
+        }
+
+        private void dgvOrders_CellClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (_isLoadingOrders || e.RowIndex < 0) return;
+            if (dgvOrders.Rows[e.RowIndex].Tag is Order order)
+            {
+                LoadOrderDetail(order);
+            }
+        }
+
+        private void txtSearchOrderId_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                LoadOrders();
+            }
+        }
+
         private void chkFilterDate_CheckedChanged(object? sender, EventArgs e)
         {
             bool enabled = chkFilterDate.Checked;
@@ -72,12 +226,7 @@ namespace QuanLyQuanTraSua.Forms
 
         private void btnFilterOrders_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show(
-                "Chức năng tra cứu và lọc hóa đơn chưa có dữ liệu từ cơ sở dữ liệu SQLite.",
-                "Thông báo",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
+            LoadOrders();
         }
 
         private void btnResetOrderFilter_Click(object? sender, EventArgs e)
@@ -86,6 +235,7 @@ namespace QuanLyQuanTraSua.Forms
             chkFilterDate.Checked = false;
             dtpFromDate.Value = DateTime.Today;
             dtpToDate.Value = DateTime.Today;
+            LoadOrders();
         }
 
         private void pnlDailyChartCanvas_Resize(object? sender, EventArgs e)
