@@ -36,10 +36,12 @@ namespace QuanLyQuanTraSua.Forms
             lblTotalProductsTitle = new Label();
             tlpMainGrid = new TableLayoutPanel();
             pnlWeeklyChartCard = new Panel();
+            btnRefreshDashboard = new Button();
             pnlChartCanvas = new Panel();
             lblChartSubtitle = new Label();
             lblChartTitle = new Label();
             pnlRecentOrdersCard = new Panel();
+            btnQuickSales = new Button();
             lblRecentEmptyNote = new Label();
             dgvRecentOrders = new DataGridView();
             colOrderId = new DataGridViewTextBoxColumn();
@@ -288,6 +290,7 @@ namespace QuanLyQuanTraSua.Forms
             // pnlWeeklyChartCard
             // 
             pnlWeeklyChartCard.BackColor = Color.White;
+            pnlWeeklyChartCard.Controls.Add(btnRefreshDashboard);
             pnlWeeklyChartCard.Controls.Add(pnlChartCanvas);
             pnlWeeklyChartCard.Controls.Add(lblChartSubtitle);
             pnlWeeklyChartCard.Controls.Add(lblChartTitle);
@@ -298,6 +301,25 @@ namespace QuanLyQuanTraSua.Forms
             pnlWeeklyChartCard.Padding = new Padding(20);
             pnlWeeklyChartCard.Size = new Size(535, 489);
             pnlWeeklyChartCard.TabIndex = 0;
+            // 
+            // btnRefreshDashboard
+            // 
+            btnRefreshDashboard.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnRefreshDashboard.BackColor = Color.FromArgb(243, 238, 255);
+            btnRefreshDashboard.FlatAppearance.BorderSize = 0;
+            btnRefreshDashboard.FlatStyle = FlatStyle.Flat;
+            btnRefreshDashboard.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnRefreshDashboard.ForeColor = Color.FromArgb(91, 33, 182);
+            btnRefreshDashboard.ImageAlign = ContentAlignment.MiddleLeft;
+            btnRefreshDashboard.Location = new Point(423, 20);
+            btnRefreshDashboard.Name = "btnRefreshDashboard";
+            btnRefreshDashboard.Padding = new Padding(8, 0, 8, 0);
+            btnRefreshDashboard.Size = new Size(92, 32);
+            btnRefreshDashboard.TabIndex = 3;
+            btnRefreshDashboard.Text = " Làm mới";
+            btnRefreshDashboard.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnRefreshDashboard.UseVisualStyleBackColor = false;
+            btnRefreshDashboard.Click += btnRefreshDashboard_Click;
             // 
             // lblChartTitle
             // 
@@ -335,6 +357,7 @@ namespace QuanLyQuanTraSua.Forms
             // pnlRecentOrdersCard
             // 
             pnlRecentOrdersCard.BackColor = Color.White;
+            pnlRecentOrdersCard.Controls.Add(btnQuickSales);
             pnlRecentOrdersCard.Controls.Add(lblRecentEmptyNote);
             pnlRecentOrdersCard.Controls.Add(dgvRecentOrders);
             pnlRecentOrdersCard.Controls.Add(lblRecentSubtitle);
@@ -346,6 +369,25 @@ namespace QuanLyQuanTraSua.Forms
             pnlRecentOrdersCard.Padding = new Padding(20);
             pnlRecentOrdersCard.Size = new Size(442, 489);
             pnlRecentOrdersCard.TabIndex = 1;
+            // 
+            // btnQuickSales
+            // 
+            btnQuickSales.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnQuickSales.BackColor = Color.FromArgb(167, 139, 250);
+            btnQuickSales.FlatAppearance.BorderSize = 0;
+            btnQuickSales.FlatStyle = FlatStyle.Flat;
+            btnQuickSales.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnQuickSales.ForeColor = Color.White;
+            btnQuickSales.ImageAlign = ContentAlignment.MiddleLeft;
+            btnQuickSales.Location = new Point(308, 20);
+            btnQuickSales.Name = "btnQuickSales";
+            btnQuickSales.Padding = new Padding(8, 0, 8, 0);
+            btnQuickSales.Size = new Size(114, 32);
+            btnQuickSales.TabIndex = 4;
+            btnQuickSales.Text = " Bán hàng";
+            btnQuickSales.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnQuickSales.UseVisualStyleBackColor = false;
+            btnQuickSales.Click += btnQuickSales_Click;
             // 
             // lblRecentTitle
             // 
@@ -412,7 +454,7 @@ namespace QuanLyQuanTraSua.Forms
             lblRecentEmptyNote.Name = "lblRecentEmptyNote";
             lblRecentEmptyNote.Size = new Size(402, 22);
             lblRecentEmptyNote.TabIndex = 3;
-            lblRecentEmptyNote.Text = "Chưa có dữ liệu hóa đơn (sẽ hiển thị sau khi kết nối SQLite).";
+            lblRecentEmptyNote.Text = "Chưa có hóa đơn nào trong hệ thống.";
             // 
             // FrmDashboard
             // 
@@ -471,6 +513,8 @@ namespace QuanLyQuanTraSua.Forms
         private Label lblChartSubtitle;
         private Panel pnlChartCanvas;
         private Panel pnlRecentOrdersCard;
+        private Button btnQuickSales;
+        private Button btnRefreshDashboard;
         private Label lblRecentTitle;
         private Label lblRecentSubtitle;
         private DataGridView dgvRecentOrders;

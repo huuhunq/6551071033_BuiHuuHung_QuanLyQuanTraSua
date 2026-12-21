@@ -30,6 +30,12 @@ namespace QuanLyQuanTraSua.Forms
             btnPrintReceipt = new Button();
             btnCheckout = new Button();
             pnlPaymentSummary = new Panel();
+            flpQuickCash = new FlowLayoutPanel();
+            btnCashExact = new Button();
+            btnCash50k = new Button();
+            btnCash100k = new Button();
+            btnCash200k = new Button();
+            btnCash500k = new Button();
             lblChangeAmount = new Label();
             lblChangeTitle = new Label();
             nudCustomerPaid = new NumericUpDown();
@@ -59,6 +65,7 @@ namespace QuanLyQuanTraSua.Forms
             ((System.ComponentModel.ISupportInitialize)nudCustomerPaid).BeginInit();
             pnlCartActions.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvCart).BeginInit();
+            flpQuickCash.SuspendLayout();
             SuspendLayout();
             // 
             // tlpSalesLayout
@@ -115,6 +122,7 @@ namespace QuanLyQuanTraSua.Forms
             // 
             // txtSearchMenu
             // 
+            txtSearchMenu.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearchMenu.BorderStyle = BorderStyle.FixedSingle;
             txtSearchMenu.Font = new Font("Segoe UI", 9.5F);
             txtSearchMenu.Location = new Point(12, 14);
@@ -125,6 +133,7 @@ namespace QuanLyQuanTraSua.Forms
             // 
             // cboCategoryFilter
             // 
+            cboCategoryFilter.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             cboCategoryFilter.DropDownStyle = ComboBoxStyle.DropDownList;
             cboCategoryFilter.Font = new Font("Segoe UI", 9.5F);
             cboCategoryFilter.FormattingEnabled = true;
@@ -209,7 +218,7 @@ namespace QuanLyQuanTraSua.Forms
             dgvCart.Columns.AddRange(new DataGridViewColumn[] { colCartProductId, colCartProductName, colCartUnitPrice, colCartQuantity, colCartSubTotal });
             dgvCart.Location = new Point(20, 52);
             dgvCart.Name = "dgvCart";
-            dgvCart.Size = new Size(372, 232);
+            dgvCart.Size = new Size(372, 204);
             dgvCart.TabIndex = 1;
             // 
             // colCartProductId
@@ -249,7 +258,7 @@ namespace QuanLyQuanTraSua.Forms
             pnlCartActions.Controls.Add(btnRemoveItem);
             pnlCartActions.Controls.Add(btnIncreaseQty);
             pnlCartActions.Controls.Add(btnDecreaseQty);
-            pnlCartActions.Location = new Point(20, 294);
+            pnlCartActions.Location = new Point(20, 264);
             pnlCartActions.Name = "pnlCartActions";
             pnlCartActions.Size = new Size(372, 40);
             pnlCartActions.TabIndex = 2;
@@ -320,6 +329,7 @@ namespace QuanLyQuanTraSua.Forms
             // 
             pnlPaymentSummary.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlPaymentSummary.BackColor = Color.FromArgb(250, 247, 242);
+            pnlPaymentSummary.Controls.Add(flpQuickCash);
             pnlPaymentSummary.Controls.Add(lblChangeAmount);
             pnlPaymentSummary.Controls.Add(lblChangeTitle);
             pnlPaymentSummary.Controls.Add(nudCustomerPaid);
@@ -328,10 +338,10 @@ namespace QuanLyQuanTraSua.Forms
             pnlPaymentSummary.Controls.Add(lblPaymentMethodTitle);
             pnlPaymentSummary.Controls.Add(lblTotalAmount);
             pnlPaymentSummary.Controls.Add(lblTotalTitle);
-            pnlPaymentSummary.Location = new Point(20, 346);
+            pnlPaymentSummary.Location = new Point(20, 314);
             pnlPaymentSummary.Name = "pnlPaymentSummary";
             pnlPaymentSummary.Padding = new Padding(14);
-            pnlPaymentSummary.Size = new Size(372, 198);
+            pnlPaymentSummary.Size = new Size(372, 230);
             pnlPaymentSummary.TabIndex = 3;
             // 
             // lblTotalTitle
@@ -406,12 +416,105 @@ namespace QuanLyQuanTraSua.Forms
             nudCustomerPaid.ThousandsSeparator = true;
             nudCustomerPaid.ValueChanged += nudCustomerPaid_ValueChanged;
             // 
+            // flpQuickCash
+            // 
+            flpQuickCash.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            flpQuickCash.Controls.Add(btnCashExact);
+            flpQuickCash.Controls.Add(btnCash50k);
+            flpQuickCash.Controls.Add(btnCash100k);
+            flpQuickCash.Controls.Add(btnCash200k);
+            flpQuickCash.Controls.Add(btnCash500k);
+            flpQuickCash.Location = new Point(14, 134);
+            flpQuickCash.Name = "flpQuickCash";
+            flpQuickCash.Size = new Size(344, 34);
+            flpQuickCash.TabIndex = 8;
+            // 
+            // btnCashExact
+            // 
+            btnCashExact.BackColor = Color.FromArgb(243, 238, 255);
+            btnCashExact.FlatAppearance.BorderSize = 0;
+            btnCashExact.FlatStyle = FlatStyle.Flat;
+            btnCashExact.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnCashExact.ForeColor = Color.FromArgb(91, 33, 182);
+            btnCashExact.Location = new Point(0, 2);
+            btnCashExact.Margin = new Padding(0, 2, 6, 2);
+            btnCashExact.Name = "btnCashExact";
+            btnCashExact.Size = new Size(66, 28);
+            btnCashExact.TabIndex = 0;
+            btnCashExact.Text = "Đủ tiền";
+            btnCashExact.UseVisualStyleBackColor = false;
+            btnCashExact.Click += btnCashExact_Click;
+            // 
+            // btnCash50k
+            // 
+            btnCash50k.BackColor = Color.White;
+            btnCash50k.FlatAppearance.BorderSize = 0;
+            btnCash50k.FlatStyle = FlatStyle.Flat;
+            btnCash50k.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnCash50k.ForeColor = Color.FromArgb(55, 65, 81);
+            btnCash50k.Location = new Point(72, 2);
+            btnCash50k.Margin = new Padding(0, 2, 6, 2);
+            btnCash50k.Name = "btnCash50k";
+            btnCash50k.Size = new Size(58, 28);
+            btnCash50k.TabIndex = 1;
+            btnCash50k.Text = "50k";
+            btnCash50k.UseVisualStyleBackColor = false;
+            btnCash50k.Click += btnCashQuick_Click;
+            // 
+            // btnCash100k
+            // 
+            btnCash100k.BackColor = Color.White;
+            btnCash100k.FlatAppearance.BorderSize = 0;
+            btnCash100k.FlatStyle = FlatStyle.Flat;
+            btnCash100k.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnCash100k.ForeColor = Color.FromArgb(55, 65, 81);
+            btnCash100k.Location = new Point(136, 2);
+            btnCash100k.Margin = new Padding(0, 2, 6, 2);
+            btnCash100k.Name = "btnCash100k";
+            btnCash100k.Size = new Size(62, 28);
+            btnCash100k.TabIndex = 2;
+            btnCash100k.Text = "100k";
+            btnCash100k.UseVisualStyleBackColor = false;
+            btnCash100k.Click += btnCashQuick_Click;
+            // 
+            // btnCash200k
+            // 
+            btnCash200k.BackColor = Color.White;
+            btnCash200k.FlatAppearance.BorderSize = 0;
+            btnCash200k.FlatStyle = FlatStyle.Flat;
+            btnCash200k.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnCash200k.ForeColor = Color.FromArgb(55, 65, 81);
+            btnCash200k.Location = new Point(204, 2);
+            btnCash200k.Margin = new Padding(0, 2, 6, 2);
+            btnCash200k.Name = "btnCash200k";
+            btnCash200k.Size = new Size(62, 28);
+            btnCash200k.TabIndex = 3;
+            btnCash200k.Text = "200k";
+            btnCash200k.UseVisualStyleBackColor = false;
+            btnCash200k.Click += btnCashQuick_Click;
+            // 
+            // btnCash500k
+            // 
+            btnCash500k.BackColor = Color.White;
+            btnCash500k.FlatAppearance.BorderSize = 0;
+            btnCash500k.FlatStyle = FlatStyle.Flat;
+            btnCash500k.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnCash500k.ForeColor = Color.FromArgb(55, 65, 81);
+            btnCash500k.Location = new Point(272, 2);
+            btnCash500k.Margin = new Padding(0, 2, 0, 2);
+            btnCash500k.Name = "btnCash500k";
+            btnCash500k.Size = new Size(62, 28);
+            btnCash500k.TabIndex = 4;
+            btnCash500k.Text = "500k";
+            btnCash500k.UseVisualStyleBackColor = false;
+            btnCash500k.Click += btnCashQuick_Click;
+            // 
             // lblChangeTitle
             // 
             lblChangeTitle.AutoSize = true;
             lblChangeTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblChangeTitle.ForeColor = Color.FromArgb(31, 41, 55);
-            lblChangeTitle.Location = new Point(14, 152);
+            lblChangeTitle.Location = new Point(14, 184);
             lblChangeTitle.Name = "lblChangeTitle";
             lblChangeTitle.Size = new Size(78, 19);
             lblChangeTitle.TabIndex = 6;
@@ -422,7 +525,7 @@ namespace QuanLyQuanTraSua.Forms
             lblChangeAmount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblChangeAmount.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
             lblChangeAmount.ForeColor = Color.FromArgb(16, 185, 129);
-            lblChangeAmount.Location = new Point(150, 148);
+            lblChangeAmount.Location = new Point(150, 180);
             lblChangeAmount.Name = "lblChangeAmount";
             lblChangeAmount.Size = new Size(206, 26);
             lblChangeAmount.TabIndex = 7;
@@ -490,6 +593,7 @@ namespace QuanLyQuanTraSua.Forms
             ((System.ComponentModel.ISupportInitialize)nudCustomerPaid).EndInit();
             pnlCartActions.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dgvCart).EndInit();
+            flpQuickCash.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -518,6 +622,12 @@ namespace QuanLyQuanTraSua.Forms
         private Button btnRemoveItem;
         private Button btnClearCart;
         private Panel pnlPaymentSummary;
+        private FlowLayoutPanel flpQuickCash;
+        private Button btnCashExact;
+        private Button btnCash50k;
+        private Button btnCash100k;
+        private Button btnCash200k;
+        private Button btnCash500k;
         private Label lblTotalTitle;
         private Label lblTotalAmount;
         private Label lblPaymentMethodTitle;

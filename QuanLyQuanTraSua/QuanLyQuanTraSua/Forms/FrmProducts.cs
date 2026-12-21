@@ -62,6 +62,7 @@ namespace QuanLyQuanTraSua.Forms
 
             cboFilterCategory.SelectedIndexChanged += cboFilterCategory_SelectedIndexChanged;
             txtSearch.KeyDown += txtSearch_KeyDown;
+            txtSearch.TextChanged += txtSearch_TextChanged;
             dgvProducts.CellClick += dgvProducts_CellClick;
 
             LoadCategories();
@@ -178,6 +179,8 @@ namespace QuanLyQuanTraSua.Forms
             txtProductName.Text = product.ProductName;
             nudPrice.Value = Math.Min(nudPrice.Maximum, Math.Max(nudPrice.Minimum, product.Price));
             cboStatus.SelectedIndex = product.IsAvailable ? 0 : 1;
+            lblFormSubtitle.Text = $"Đang chọn sản phẩm #{product.ProductId} (có thể sửa, xóa hoặc đổi trạng thái)";
+            lblFormSubtitle.ForeColor = ThemeColors.PrimaryPurpleDeep;
 
             for (int i = 0; i < cboCategory.Items.Count; i++)
             {
@@ -240,8 +243,16 @@ namespace QuanLyQuanTraSua.Forms
             }
             nudPrice.Value = 0;
             cboStatus.SelectedIndex = 0;
+            lblFormSubtitle.Text = "Nhập thông tin để thêm món mới hoặc chọn từ bảng để sửa";
+            lblFormSubtitle.ForeColor = ThemeColors.TextSecondary;
             dgvProducts.ClearSelection();
             txtProductName.Focus();
+        }
+
+        private void txtSearch_TextChanged(object? sender, EventArgs e)
+        {
+            if (_isLoadingData) return;
+            LoadProducts();
         }
 
         private void btnAdd_Click(object? sender, EventArgs e)

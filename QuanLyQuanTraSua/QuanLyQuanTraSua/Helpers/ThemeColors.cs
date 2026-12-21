@@ -12,7 +12,7 @@ namespace QuanLyQuanTraSua.Helpers
         public static readonly Color PrimaryPurple = Color.FromArgb(167, 139, 250);      // #A78BFA
         public static readonly Color PrimaryPurpleDark = Color.FromArgb(124, 58, 237);   // #7C3AED
         public static readonly Color PrimaryPurpleDeep = Color.FromArgb(91, 33, 182);    // #5B21B6
-        public static readonly Color PrimaryPurpleHover = Color.FromArgb(182, 158, 252); // Tím nhạt khi hover
+        public static readonly Color PrimaryPurpleHover = Color.FromArgb(148, 116, 246); // Tím đậm nhẹ khi hover
         public static readonly Color LavenderSoft = Color.FromArgb(243, 238, 255);       // #F3EEFF
 
         // Màu nền & bề mặt

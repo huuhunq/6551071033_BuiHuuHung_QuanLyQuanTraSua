@@ -24,8 +24,18 @@ namespace QuanLyQuanTraSua.Forms
 
         private void SetupThemeAndIcons()
         {
+            using Bitmap appBmp = IconHelper.CreateIcon(AppIconType.BobaCup, ThemeColors.PrimaryPurpleDark, 32);
+            Icon = Icon.FromHandle(appBmp.GetHicon());
+
             picLogo.Image = IconHelper.CreateIcon(AppIconType.BobaCup, Color.White, 34);
             UiHelper.ApplyRoundedCorners(lblClock, 10);
+            lblFooterInfo.Text = "BoBaFlow POS • v1.0\r\nQuản lý quán trà sữa";
+
+            pnlBrand.Paint += (s, e) =>
+            {
+                using Pen dividerPen = new Pen(Color.FromArgb(90, 255, 255, 255), 1f);
+                e.Graphics.DrawLine(dividerPen, 6, pnlBrand.Height - 2, pnlBrand.Width - 6, pnlBrand.Height - 2);
+            };
 
             // Áp dụng bo góc và hiệu ứng cho 5 nút Sidebar
             ConfigureNavButton(btnNavDashboard, AppIconType.Home);
@@ -140,6 +150,19 @@ namespace QuanLyQuanTraSua.Forms
                 "Tổng quan số lượng sản phẩm, đơn hàng và doanh thu trong tuần",
                 btnNavDashboard
             );
+        }
+
+        public void NavigateToSales()
+        {
+            btnNavSales_Click(this, EventArgs.Empty);
+        }
+
+        public void NavigateToInvoices(int tabIndex = 0)
+        {
+            if (tabIndex == 1)
+                btnNavStatistics_Click(this, EventArgs.Empty);
+            else
+                btnNavInvoices_Click(this, EventArgs.Empty);
         }
 
         private void btnNavDashboard_Click(object? sender, EventArgs e)

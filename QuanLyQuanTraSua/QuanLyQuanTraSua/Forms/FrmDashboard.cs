@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 using QuanLyQuanTraSua.Helpers;
 using QuanLyQuanTraSua.Models;
@@ -31,10 +32,10 @@ namespace QuanLyQuanTraSua.Forms
 
         private void ApplyUiStyles()
         {
-            UiHelper.StyleCard(pnlCardTotalProducts, 14);
-            UiHelper.StyleCard(pnlCardTotalOrders, 14);
-            UiHelper.StyleCard(pnlCardTodayRevenue, 14);
-            UiHelper.StyleCard(pnlCardTodayOrders, 14);
+            UiHelper.StyleCard(pnlCardTotalProducts, 14, ThemeColors.BorderPurple);
+            UiHelper.StyleCard(pnlCardTotalOrders, 14, ThemeColors.BorderPurple);
+            UiHelper.StyleCard(pnlCardTodayRevenue, 14, Color.FromArgb(167, 243, 208));
+            UiHelper.StyleCard(pnlCardTodayOrders, 14, ThemeColors.BorderPurple);
 
             UiHelper.ApplyRoundedCorners(picCardTotalProducts, 10);
             UiHelper.ApplyRoundedCorners(picCardTotalOrders, 10);
@@ -49,6 +50,12 @@ namespace QuanLyQuanTraSua.Forms
             UiHelper.StyleCard(pnlWeeklyChartCard, 14);
             UiHelper.StyleCard(pnlRecentOrdersCard, 14);
             UiHelper.ApplyRoundedCorners(pnlChartCanvas, 10);
+
+            UiHelper.StyleButton(btnRefreshDashboard, ThemeColors.LavenderSoft, ThemeColors.PrimaryPurpleDeep, 8);
+            btnRefreshDashboard.Image = IconHelper.CreateIcon(AppIconType.Refresh, ThemeColors.PrimaryPurpleDeep, 15);
+
+            UiHelper.StyleButton(btnQuickSales, ThemeColors.PrimaryPurple, Color.White, 8);
+            btnQuickSales.Image = IconHelper.CreateIcon(AppIconType.SalesCart, Color.White, 15);
 
             UiHelper.StyleDataGridView(dgvRecentOrders);
             colTotalAmount.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -95,6 +102,19 @@ namespace QuanLyQuanTraSua.Forms
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
+            }
+        }
+
+        private void btnRefreshDashboard_Click(object? sender, EventArgs e)
+        {
+            LoadDashboardData();
+        }
+
+        private void btnQuickSales_Click(object? sender, EventArgs e)
+        {
+            if (FindForm() is FrmMain mainForm)
+            {
+                mainForm.NavigateToSales();
             }
         }
 

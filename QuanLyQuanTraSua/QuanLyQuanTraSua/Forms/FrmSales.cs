@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Printing;
 using System.Linq;
 using System.Windows.Forms;
 using QuanLyQuanTraSua.Helpers;
@@ -11,7 +10,7 @@ using QuanLyQuanTraSua.Services;
 namespace QuanLyQuanTraSua.Forms
 {
     /// <summary>
-    /// Form 3: Giao diện bán hàng POS (chọn món, quản lý giỏ hàng, tính tiền thừa, thanh toán Transaction và in hóa đơn).
+    /// Form 3: Giao diện bán hàng POS (chọn món, quản lý giỏ hàng, chọn nhanh tiền khách đưa, thanh toán Transaction và in hóa đơn).
     /// </summary>
     public partial class FrmSales : Form
     {
@@ -58,6 +57,18 @@ namespace QuanLyQuanTraSua.Forms
             UiHelper.StyleButton(btnRemoveItem, ThemeColors.DangerSoft, Color.FromArgb(220, 38, 38), 8);
             UiHelper.StyleButton(btnClearCart, ThemeColors.CreamBackground, ThemeColors.TextSecondary, 8, ThemeColors.BorderLight);
 
+            // Các nút chọn nhanh tiền khách đưa
+            UiHelper.StyleButton(btnCashExact, ThemeColors.LavenderSoft, ThemeColors.PrimaryPurpleDeep, 6);
+            UiHelper.StyleButton(btnCash50k, Color.White, ThemeColors.TextPrimary, 6, ThemeColors.BorderLight);
+            UiHelper.StyleButton(btnCash100k, Color.White, ThemeColors.TextPrimary, 6, ThemeColors.BorderLight);
+            UiHelper.StyleButton(btnCash200k, Color.White, ThemeColors.TextPrimary, 6, ThemeColors.BorderLight);
+            UiHelper.StyleButton(btnCash500k, Color.White, ThemeColors.TextPrimary, 6, ThemeColors.BorderLight);
+
+            btnCash50k.Tag = 50000m;
+            btnCash100k.Tag = 100000m;
+            btnCash200k.Tag = 200000m;
+            btnCash500k.Tag = 500000m;
+
             UiHelper.StyleButton(btnCheckout, ThemeColors.PrimaryPurple, Color.White, 10);
             btnCheckout.Image = IconHelper.CreateIcon(AppIconType.Check, Color.White, 18);
 
@@ -71,6 +82,7 @@ namespace QuanLyQuanTraSua.Forms
 
             cboCategoryFilter.SelectedIndexChanged += cboCategoryFilter_SelectedIndexChanged;
             txtSearchMenu.KeyDown += txtSearchMenu_KeyDown;
+            txtSearchMenu.TextChanged += txtSearchMenu_TextChanged;
             cboPaymentMethod.SelectedIndexChanged += cboPaymentMethod_SelectedIndexChanged;
 
             LoadCategories();
@@ -146,8 +158,8 @@ namespace QuanLyQuanTraSua.Forms
         {
             Panel card = new Panel
             {
-                Width = 158,
-                Height = 114,
+                Width = 166,
+                Height = 122,
                 BackColor = Color.White,
                 Margin = new Padding(6),
                 Padding = new Padding(10),
@@ -159,22 +171,24 @@ namespace QuanLyQuanTraSua.Forms
             Label lblCat = new Label
             {
                 Text = product.CategoryName,
-                AutoSize = false,
-                Width = 138,
-                Height = 18,
+                AutoSize = true,
+                MaximumSize = new Size(144, 20),
+                BackColor = ThemeColors.LavenderSoft,
+                ForeColor = ThemeColors.PrimaryPurpleDeep,
+                Padding = new Padding(6, 2, 6, 2),
                 Location = new Point(10, 10),
-                Font = new Font("Segoe UI", 8F, FontStyle.Bold),
-                ForeColor = ThemeColors.PrimaryPurpleDark,
+                Font = new Font("Segoe UI", 7.5F, FontStyle.Bold),
                 Cursor = Cursors.Hand
             };
+            UiHelper.ApplyRoundedCorners(lblCat, 6);
 
             Label lblName = new Label
             {
                 Text = product.ProductName,
                 AutoSize = false,
-                Width = 138,
+                Width = 146,
                 Height = 44,
-                Location = new Point(10, 30),
+                Location = new Point(10, 35),
                 Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
                 ForeColor = ThemeColors.TextPrimary,
                 Cursor = Cursors.Hand
@@ -185,10 +199,11 @@ namespace QuanLyQuanTraSua.Forms
                 Text = $"{product.Price:N0} đ",
                 AutoSize = false,
                 Width = 90,
-                Height = 22,
-                Location = new Point(10, 80),
+                Height = 24,
+                Location = new Point(10, 86),
                 Font = new Font("Segoe UI", 10F, FontStyle.Bold),
                 ForeColor = ThemeColors.Success,
+                TextAlign = ContentAlignment.MiddleLeft,
                 Cursor = Cursors.Hand
             };
 
@@ -196,14 +211,16 @@ namespace QuanLyQuanTraSua.Forms
             {
                 Text = "+ Thêm",
                 AutoSize = false,
-                Width = 52,
-                Height = 22,
-                Location = new Point(96, 80),
-                TextAlign = ContentAlignment.MiddleRight,
-                Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+                Width = 54,
+                Height = 24,
+                Location = new Point(102, 86),
+                BackColor = ThemeColors.LavenderSoft,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Font = new Font("Segoe UI", 8F, FontStyle.Bold),
                 ForeColor = ThemeColors.PrimaryPurpleDeep,
                 Cursor = Cursors.Hand
             };
+            UiHelper.ApplyRoundedCorners(lblAddHint, 6);
 
             card.Controls.Add(lblCat);
             card.Controls.Add(lblName);
@@ -211,7 +228,7 @@ namespace QuanLyQuanTraSua.Forms
             card.Controls.Add(lblAddHint);
 
             void OnCardClick(object? s, EventArgs e) => AddProductToCart(product);
-            void OnHoverEnter(object? s, EventArgs e) => card.BackColor = ThemeColors.LavenderSoft;
+            void OnHoverEnter(object? s, EventArgs e) => card.BackColor = Color.FromArgb(248, 245, 255);
             void OnHoverLeave(object? s, EventArgs e) => card.BackColor = Color.White;
 
             card.Click += OnCardClick;
@@ -287,7 +304,6 @@ namespace QuanLyQuanTraSua.Forms
 
             lblTotalAmount.Text = $"{_currentTotalAmount:N0} đ";
 
-            // Nếu thanh toán chuyển khoản / ví điện tử, tự đồng bộ tiền khách đưa cho tiện thao tác
             if (cboPaymentMethod.SelectedIndex > 0)
             {
                 nudCustomerPaid.Value = Math.Min(nudCustomerPaid.Maximum, _currentTotalAmount);
@@ -319,6 +335,19 @@ namespace QuanLyQuanTraSua.Forms
             UpdateChangeDisplay();
         }
 
+        private void btnCashExact_Click(object? sender, EventArgs e)
+        {
+            nudCustomerPaid.Value = Math.Min(nudCustomerPaid.Maximum, _currentTotalAmount);
+        }
+
+        private void btnCashQuick_Click(object? sender, EventArgs e)
+        {
+            if (sender is Button btn && btn.Tag is decimal amount)
+            {
+                nudCustomerPaid.Value = Math.Min(nudCustomerPaid.Maximum, amount);
+            }
+        }
+
         private void nudCustomerPaid_ValueChanged(object? sender, EventArgs e)
         {
             UpdateChangeDisplay();
@@ -335,6 +364,12 @@ namespace QuanLyQuanTraSua.Forms
         }
 
         private void cboCategoryFilter_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_isLoadingData) return;
+            LoadMenuProducts();
+        }
+
+        private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
         {
             if (_isLoadingData) return;
             LoadMenuProducts();
@@ -491,7 +526,7 @@ namespace QuanLyQuanTraSua.Forms
 
                 if (printChoice == DialogResult.Yes)
                 {
-                    ShowReceiptPreview(_lastSavedOrder, _lastSavedDetails, _lastCustomerPaid, _lastChangeAmount);
+                    ReceiptPrinter.ShowPreview(this, _lastSavedOrder, _lastSavedDetails, _lastCustomerPaid, _lastChangeAmount);
                 }
             }
             catch (Exception ex)
@@ -513,93 +548,7 @@ namespace QuanLyQuanTraSua.Forms
                 return;
             }
 
-            ShowReceiptPreview(_lastSavedOrder, _lastSavedDetails, _lastCustomerPaid, _lastChangeAmount);
-        }
-
-        private void ShowReceiptPreview(Order order, List<OrderDetail> details, decimal customerPaid, decimal changeAmount)
-        {
-            using PrintDocument printDoc = new PrintDocument();
-            printDoc.DocumentName = $"HoaDon_{order.OrderCode}";
-
-            printDoc.PrintPage += (s, e) =>
-            {
-                if (e.Graphics == null) return;
-                Graphics g = e.Graphics;
-
-                float left = 60f;
-                float width = 420f;
-                float y = 50f;
-
-                using Font titleFont = new Font("Segoe UI", 16F, FontStyle.Bold);
-                using Font subFont = new Font("Segoe UI", 9.5F);
-                using Font boldFont = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-                using Pen linePen = new Pen(Color.Gray, 1f);
-                using StringFormat centerFmt = new StringFormat { Alignment = StringAlignment.Center };
-                using StringFormat rightFmt = new StringFormat { Alignment = StringAlignment.Far };
-
-                g.DrawString("BoBaFlow - Trà Sữa & Đồ Uống", titleFont, Brushes.Black, left + width / 2f, y, centerFmt);
-                y += 30;
-                g.DrawString("HÓA ĐƠN BÁN HÀNG", boldFont, Brushes.Black, left + width / 2f, y, centerFmt);
-                y += 28;
-
-                g.DrawLine(linePen, left, y, left + width, y);
-                y += 12;
-
-                g.DrawString($"Mã hóa đơn: {order.OrderCode}", boldFont, Brushes.Black, left, y);
-                y += 20;
-                g.DrawString($"Thời gian: {order.CreatedAt:dd/MM/yyyy HH:mm:ss}", subFont, Brushes.Black, left, y);
-                y += 20;
-                g.DrawString($"Thanh toán: {order.PaymentMethod}", subFont, Brushes.Black, left, y);
-                y += 24;
-
-                g.DrawLine(linePen, left, y, left + width, y);
-                y += 10;
-
-                // Tiêu đề bảng món
-                g.DrawString("Tên món", boldFont, Brushes.Black, left, y);
-                g.DrawString("SL", boldFont, Brushes.Black, left + 255, y, rightFmt);
-                g.DrawString("Đơn giá", boldFont, Brushes.Black, left + 335, y, rightFmt);
-                g.DrawString("T.Tiền", boldFont, Brushes.Black, left + width, y, rightFmt);
-                y += 22;
-                g.DrawLine(linePen, left, y, left + width, y);
-                y += 10;
-
-                foreach (OrderDetail item in details)
-                {
-                    g.DrawString(item.ProductName, subFont, Brushes.Black, new RectangleF(left, y, 225, 22));
-                    g.DrawString(item.Quantity.ToString(), subFont, Brushes.Black, left + 255, y, rightFmt);
-                    g.DrawString($"{item.UnitPrice:N0}", subFont, Brushes.Black, left + 335, y, rightFmt);
-                    g.DrawString($"{item.SubTotal:N0}", subFont, Brushes.Black, left + width, y, rightFmt);
-                    y += 22;
-                }
-
-                y += 6;
-                g.DrawLine(linePen, left, y, left + width, y);
-                y += 12;
-
-                g.DrawString("TỔNG CỘNG:", boldFont, Brushes.Black, left, y);
-                g.DrawString($"{order.TotalAmount:N0} đ", boldFont, Brushes.Black, left + width, y, rightFmt);
-                y += 22;
-
-                g.DrawString("Tiền khách đưa:", subFont, Brushes.Black, left, y);
-                g.DrawString($"{customerPaid:N0} đ", subFont, Brushes.Black, left + width, y, rightFmt);
-                y += 20;
-
-                g.DrawString("Tiền thừa:", subFont, Brushes.Black, left, y);
-                g.DrawString($"{changeAmount:N0} đ", subFont, Brushes.Black, left + width, y, rightFmt);
-                y += 32;
-
-                g.DrawString("Cảm ơn quý khách và hẹn gặp lại!", subFont, Brushes.Black, left + width / 2f, y, centerFmt);
-            };
-
-            using PrintPreviewDialog previewDialog = new PrintPreviewDialog
-            {
-                Document = printDoc,
-                Width = 760,
-                Height = 620,
-                StartPosition = FormStartPosition.CenterParent
-            };
-            previewDialog.ShowDialog(this);
+            ReceiptPrinter.ShowPreview(this, _lastSavedOrder, _lastSavedDetails, _lastCustomerPaid, _lastChangeAmount);
         }
     }
 }

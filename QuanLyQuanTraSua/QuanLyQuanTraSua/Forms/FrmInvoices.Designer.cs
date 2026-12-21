@@ -28,6 +28,7 @@ namespace QuanLyQuanTraSua.Forms
             colInvTotalAmount = new DataGridViewTextBoxColumn();
             lblOrdersListTitle = new Label();
             pnlOrderDetailCard = new Panel();
+            btnReprintInvoice = new Button();
             dgvOrderDetails = new DataGridView();
             colDetailProductName = new DataGridViewTextBoxColumn();
             colDetailUnitPrice = new DataGridViewTextBoxColumn();
@@ -40,6 +41,7 @@ namespace QuanLyQuanTraSua.Forms
             lblDetailOrderCode = new Label();
             lblOrderDetailTitle = new Label();
             pnlInvoiceFilter = new Panel();
+            btnExportCsv = new Button();
             btnResetOrderFilter = new Button();
             btnFilterOrders = new Button();
             dtpToDate = new DateTimePicker();
@@ -124,6 +126,7 @@ namespace QuanLyQuanTraSua.Forms
             // pnlInvoiceFilter
             // 
             pnlInvoiceFilter.BackColor = Color.White;
+            pnlInvoiceFilter.Controls.Add(btnExportCsv);
             pnlInvoiceFilter.Controls.Add(btnResetOrderFilter);
             pnlInvoiceFilter.Controls.Add(btnFilterOrders);
             pnlInvoiceFilter.Controls.Add(dtpToDate);
@@ -155,8 +158,8 @@ namespace QuanLyQuanTraSua.Forms
             txtSearchOrderId.Font = new Font("Segoe UI", 9.5F);
             txtSearchOrderId.Location = new Point(16, 29);
             txtSearchOrderId.Name = "txtSearchOrderId";
-            txtSearchOrderId.PlaceholderText = "Nhập mã hóa đơn...";
-            txtSearchOrderId.Size = new Size(190, 24);
+            txtSearchOrderId.PlaceholderText = "VD: HD0001";
+            txtSearchOrderId.Size = new Size(140, 24);
             txtSearchOrderId.TabIndex = 1;
             // 
             // chkFilterDate
@@ -164,7 +167,7 @@ namespace QuanLyQuanTraSua.Forms
             chkFilterDate.AutoSize = true;
             chkFilterDate.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             chkFilterDate.ForeColor = Color.FromArgb(55, 65, 81);
-            chkFilterDate.Location = new Point(228, 31);
+            chkFilterDate.Location = new Point(170, 31);
             chkFilterDate.Name = "chkFilterDate";
             chkFilterDate.Size = new Size(101, 19);
             chkFilterDate.TabIndex = 2;
@@ -177,9 +180,9 @@ namespace QuanLyQuanTraSua.Forms
             dtpFromDate.Enabled = false;
             dtpFromDate.Font = new Font("Segoe UI", 9.5F);
             dtpFromDate.Format = DateTimePickerFormat.Short;
-            dtpFromDate.Location = new Point(340, 29);
+            dtpFromDate.Location = new Point(278, 29);
             dtpFromDate.Name = "dtpFromDate";
-            dtpFromDate.Size = new Size(135, 24);
+            dtpFromDate.Size = new Size(112, 24);
             dtpFromDate.TabIndex = 3;
             // 
             // lblToDate
@@ -187,7 +190,7 @@ namespace QuanLyQuanTraSua.Forms
             lblToDate.AutoSize = true;
             lblToDate.Font = new Font("Segoe UI", 9F);
             lblToDate.ForeColor = Color.FromArgb(107, 114, 128);
-            lblToDate.Location = new Point(482, 33);
+            lblToDate.Location = new Point(396, 33);
             lblToDate.Name = "lblToDate";
             lblToDate.Size = new Size(27, 15);
             lblToDate.TabIndex = 4;
@@ -198,9 +201,9 @@ namespace QuanLyQuanTraSua.Forms
             dtpToDate.Enabled = false;
             dtpToDate.Font = new Font("Segoe UI", 9.5F);
             dtpToDate.Format = DateTimePickerFormat.Short;
-            dtpToDate.Location = new Point(516, 29);
+            dtpToDate.Location = new Point(428, 29);
             dtpToDate.Name = "dtpToDate";
-            dtpToDate.Size = new Size(135, 24);
+            dtpToDate.Size = new Size(112, 24);
             dtpToDate.TabIndex = 5;
             // 
             // btnFilterOrders
@@ -209,13 +212,13 @@ namespace QuanLyQuanTraSua.Forms
             btnFilterOrders.BackColor = Color.FromArgb(167, 139, 250);
             btnFilterOrders.FlatAppearance.BorderSize = 0;
             btnFilterOrders.FlatStyle = FlatStyle.Flat;
-            btnFilterOrders.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnFilterOrders.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnFilterOrders.ForeColor = Color.White;
             btnFilterOrders.ImageAlign = ContentAlignment.MiddleLeft;
-            btnFilterOrders.Location = new Point(748, 20);
+            btnFilterOrders.Location = new Point(628, 19);
             btnFilterOrders.Name = "btnFilterOrders";
             btnFilterOrders.Padding = new Padding(8, 0, 8, 0);
-            btnFilterOrders.Size = new Size(104, 34);
+            btnFilterOrders.Size = new Size(98, 34);
             btnFilterOrders.TabIndex = 6;
             btnFilterOrders.Text = " Tìm kiếm";
             btnFilterOrders.TextImageRelation = TextImageRelation.ImageBeforeText;
@@ -228,18 +231,37 @@ namespace QuanLyQuanTraSua.Forms
             btnResetOrderFilter.BackColor = Color.FromArgb(243, 238, 255);
             btnResetOrderFilter.FlatAppearance.BorderSize = 0;
             btnResetOrderFilter.FlatStyle = FlatStyle.Flat;
-            btnResetOrderFilter.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            btnResetOrderFilter.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btnResetOrderFilter.ForeColor = Color.FromArgb(91, 33, 182);
             btnResetOrderFilter.ImageAlign = ContentAlignment.MiddleLeft;
-            btnResetOrderFilter.Location = new Point(860, 20);
+            btnResetOrderFilter.Location = new Point(734, 19);
             btnResetOrderFilter.Name = "btnResetOrderFilter";
             btnResetOrderFilter.Padding = new Padding(8, 0, 8, 0);
-            btnResetOrderFilter.Size = new Size(95, 34);
+            btnResetOrderFilter.Size = new Size(94, 34);
             btnResetOrderFilter.TabIndex = 7;
             btnResetOrderFilter.Text = " Làm mới";
             btnResetOrderFilter.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnResetOrderFilter.UseVisualStyleBackColor = false;
             btnResetOrderFilter.Click += btnResetOrderFilter_Click;
+            // 
+            // btnExportCsv
+            // 
+            btnExportCsv.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnExportCsv.BackColor = Color.FromArgb(209, 250, 229);
+            btnExportCsv.FlatAppearance.BorderSize = 0;
+            btnExportCsv.FlatStyle = FlatStyle.Flat;
+            btnExportCsv.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btnExportCsv.ForeColor = Color.FromArgb(6, 95, 70);
+            btnExportCsv.ImageAlign = ContentAlignment.MiddleLeft;
+            btnExportCsv.Location = new Point(836, 19);
+            btnExportCsv.Name = "btnExportCsv";
+            btnExportCsv.Padding = new Padding(8, 0, 8, 0);
+            btnExportCsv.Size = new Size(120, 34);
+            btnExportCsv.TabIndex = 8;
+            btnExportCsv.Text = " Xuất Excel";
+            btnExportCsv.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnExportCsv.UseVisualStyleBackColor = false;
+            btnExportCsv.Click += btnExportCsv_Click;
             // 
             // tlpInvoiceLayout
             // 
@@ -318,6 +340,7 @@ namespace QuanLyQuanTraSua.Forms
             // pnlOrderDetailCard
             // 
             pnlOrderDetailCard.BackColor = Color.White;
+            pnlOrderDetailCard.Controls.Add(btnReprintInvoice);
             pnlOrderDetailCard.Controls.Add(dgvOrderDetails);
             pnlOrderDetailCard.Controls.Add(pnlOrderMeta);
             pnlOrderDetailCard.Controls.Add(lblOrderDetailTitle);
@@ -328,6 +351,25 @@ namespace QuanLyQuanTraSua.Forms
             pnlOrderDetailCard.Padding = new Padding(18);
             pnlOrderDetailCard.Size = new Size(441, 487);
             pnlOrderDetailCard.TabIndex = 1;
+            // 
+            // btnReprintInvoice
+            // 
+            btnReprintInvoice.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnReprintInvoice.BackColor = Color.FromArgb(243, 238, 255);
+            btnReprintInvoice.FlatAppearance.BorderSize = 0;
+            btnReprintInvoice.FlatStyle = FlatStyle.Flat;
+            btnReprintInvoice.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+            btnReprintInvoice.ForeColor = Color.FromArgb(91, 33, 182);
+            btnReprintInvoice.ImageAlign = ContentAlignment.MiddleLeft;
+            btnReprintInvoice.Location = new Point(305, 11);
+            btnReprintInvoice.Name = "btnReprintInvoice";
+            btnReprintInvoice.Padding = new Padding(8, 0, 8, 0);
+            btnReprintInvoice.Size = new Size(118, 30);
+            btnReprintInvoice.TabIndex = 3;
+            btnReprintInvoice.Text = " In hóa đơn";
+            btnReprintInvoice.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnReprintInvoice.UseVisualStyleBackColor = false;
+            btnReprintInvoice.Click += btnReprintInvoice_Click;
             // 
             // lblOrderDetailTitle
             // 
@@ -778,6 +820,8 @@ namespace QuanLyQuanTraSua.Forms
         private DateTimePicker dtpToDate;
         private Button btnFilterOrders;
         private Button btnResetOrderFilter;
+        private Button btnExportCsv;
+        private Button btnReprintInvoice;
         private TableLayoutPanel tlpInvoiceLayout;
         private Panel pnlOrdersListCard;
         private Label lblOrdersListTitle;

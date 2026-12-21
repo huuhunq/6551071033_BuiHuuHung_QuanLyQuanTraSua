@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
 using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 using QuanLyQuanTraSua.Helpers;
 using QuanLyQuanTraSua.Models;
@@ -18,6 +21,8 @@ namespace QuanLyQuanTraSua.Forms
         private readonly StatisticsService _statisticsService = new StatisticsService();
 
         private bool _isLoadingOrders;
+        private Order? _selectedOrder;
+        private List<OrderDetail> _selectedOrderDetails = new List<OrderDetail>();
         private string[] _dailyLabels = Array.Empty<string>();
         private decimal[] _dailyRevenues = Array.Empty<decimal>();
 
@@ -50,6 +55,12 @@ namespace QuanLyQuanTraSua.Forms
             UiHelper.StyleButton(btnResetOrderFilter, ThemeColors.LavenderSoft, ThemeColors.PrimaryPurpleDeep, 8);
             btnResetOrderFilter.Image = IconHelper.CreateIcon(AppIconType.Refresh, ThemeColors.PrimaryPurpleDeep, 16);
 
+            UiHelper.StyleButton(btnExportCsv, ThemeColors.SuccessSoft, Color.FromArgb(6, 95, 70), 8);
+            btnExportCsv.Image = IconHelper.CreateIcon(AppIconType.Invoices, Color.FromArgb(6, 95, 70), 16);
+
+            UiHelper.StyleButton(btnReprintInvoice, ThemeColors.LavenderSoft, ThemeColors.PrimaryPurpleDeep, 8);
+            btnReprintInvoice.Image = IconHelper.CreateIcon(AppIconType.Print, ThemeColors.PrimaryPurpleDeep, 15);
+
             UiHelper.StyleDataGridView(dgvOrders);
             colInvTotalAmount.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
@@ -59,10 +70,10 @@ namespace QuanLyQuanTraSua.Forms
             colDetailSubTotal.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
             // Tab Thống kê
-            UiHelper.StyleCard(pnlStatTodayRevenue, 14);
-            UiHelper.StyleCard(pnlStatMonthRevenue, 14);
-            UiHelper.StyleCard(pnlStatTotalOrders, 14);
-            UiHelper.StyleCard(pnlStatBestSeller, 14);
+            UiHelper.StyleCard(pnlStatTodayRevenue, 14, Color.FromArgb(167, 243, 208));
+            UiHelper.StyleCard(pnlStatMonthRevenue, 14, ThemeColors.BorderPurple);
+            UiHelper.StyleCard(pnlStatTotalOrders, 14, ThemeColors.BorderPurple);
+            UiHelper.StyleCard(pnlStatBestSeller, 14, ThemeColors.BorderPurple);
             UiHelper.StyleCard(pnlDailyChartCard, 14);
             UiHelper.StyleCard(pnlTopProductsCard, 14);
             UiHelper.ApplyRoundedCorners(pnlDailyChartCanvas, 10);
@@ -217,12 +228,14 @@ namespace QuanLyQuanTraSua.Forms
         {
             try
             {
+                _selectedOrder = order;
                 lblDetailOrderCode.Text = $"Mã hóa đơn: {order.OrderCode}";
                 lblDetailOrderTime.Text = $"Thời gian: {order.CreatedAt:dd/MM/yyyy HH:mm:ss}";
                 lblDetailPaymentMethod.Text = $"Thanh toán: {order.PaymentMethod}";
                 lblDetailTotalAmount.Text = $"Tổng: {order.TotalAmount:N0} đ";
 
                 List<OrderDetail> details = _orderService.GetOrderDetails(order.OrderId);
+                _selectedOrderDetails = details;
                 dgvOrderDetails.Rows.Clear();
 
                 foreach (OrderDetail item in details)
@@ -248,6 +261,8 @@ namespace QuanLyQuanTraSua.Forms
 
         private void ClearOrderDetail()
         {
+            _selectedOrder = null;
+            _selectedOrderDetails = new List<OrderDetail>();
             lblDetailOrderCode.Text = "Mã hóa đơn: --";
             lblDetailOrderTime.Text = "Thời gian: --";
             lblDetailPaymentMethod.Text = "Thanh toán: --";
@@ -301,6 +316,67 @@ namespace QuanLyQuanTraSua.Forms
             dtpFromDate.Value = DateTime.Today;
             dtpToDate.Value = DateTime.Today;
             LoadOrders();
+        }
+
+        private void btnReprintInvoice_Click(object? sender, EventArgs e)
+        {
+            if (_selectedOrder == null || _selectedOrderDetails.Count == 0)
+            {
+                MessageBox.Show("Vui lòng chọn một hóa đơn trong danh sách để xem hoặc in.", "Chưa chọn hóa đơn", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            ReceiptPrinter.ShowPreview(this, _selectedOrder, _selectedOrderDetails);
+        }
+
+        private void btnExportCsv_Click(object? sender, EventArgs e)
+        {
+            if (dgvOrders.Rows.Count == 0)
+            {
+                MessageBox.Show("Không có hóa đơn nào trong danh sách để xuất file.", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using SaveFileDialog sfd = new SaveFileDialog
+            {
+                Title = "Xuất danh sách hóa đơn",
+                Filter = "CSV (Excel)|*.csv",
+                FileName = $"BoBaFlow_HoaDon_{DateTime.Now:yyyyMMdd_HHmm}.csv"
+            };
+
+            if (sfd.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                StringBuilder sb = new StringBuilder();
+                sb.AppendLine("MaHoaDon,ThoiGianThanhToan,PhuongThuc,TongTien");
+
+                decimal grandTotal = 0m;
+                foreach (DataGridViewRow row in dgvOrders.Rows)
+                {
+                    if (row.Tag is Order order)
+                    {
+                        grandTotal += order.TotalAmount;
+                        sb.AppendLine(
+                            $"\"{order.OrderCode}\",\"{order.CreatedAt:dd/MM/yyyy HH:mm:ss}\",\"{order.PaymentMethod.Replace("\"", "\"\"")}\",{order.TotalAmount:0}"
+                        );
+                    }
+                }
+                sb.AppendLine($"\"TONG CONG\",\"\",\"\",{grandTotal:0}");
+
+                File.WriteAllText(sfd.FileName, sb.ToString(), new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+
+                MessageBox.Show(
+                    $"Đã xuất thành công {dgvOrders.Rows.Count} hóa đơn ra file:\n{sfd.FileName}",
+                    "Xuất file thành công",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Không thể xuất file CSV.\nChi tiết: {ex.Message}", "Lỗi xuất file", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void pnlDailyChartCanvas_Resize(object? sender, EventArgs e)

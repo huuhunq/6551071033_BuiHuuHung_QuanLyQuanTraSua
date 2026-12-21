@@ -127,20 +127,22 @@ namespace QuanLyQuanTraSua.Forms
             // 
             // txtSearch
             // 
+            txtSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtSearch.BorderStyle = BorderStyle.FixedSingle;
             txtSearch.Font = new Font("Segoe UI", 9.5F);
             txtSearch.Location = new Point(12, 31);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Nhập tên trà sữa, topping...";
-            txtSearch.Size = new Size(210, 24);
+            txtSearch.Size = new Size(200, 24);
             txtSearch.TabIndex = 1;
             // 
             // lblFilterCategory
             // 
+            lblFilterCategory.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblFilterCategory.AutoSize = true;
             lblFilterCategory.Font = new Font("Segoe UI", 8.5F, FontStyle.Bold);
             lblFilterCategory.ForeColor = Color.FromArgb(107, 114, 128);
-            lblFilterCategory.Location = new Point(234, 10);
+            lblFilterCategory.Location = new Point(224, 10);
             lblFilterCategory.Name = "lblFilterCategory";
             lblFilterCategory.Size = new Size(98, 15);
             lblFilterCategory.TabIndex = 2;
@@ -148,13 +150,14 @@ namespace QuanLyQuanTraSua.Forms
             // 
             // cboFilterCategory
             // 
+            cboFilterCategory.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             cboFilterCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             cboFilterCategory.Font = new Font("Segoe UI", 9.5F);
             cboFilterCategory.FormattingEnabled = true;
             cboFilterCategory.Items.AddRange(new object[] { "Tất cả danh mục", "Trà sữa", "Trà trái cây", "Trà nguyên chất", "Topping" });
-            cboFilterCategory.Location = new Point(234, 30);
+            cboFilterCategory.Location = new Point(224, 30);
             cboFilterCategory.Name = "cboFilterCategory";
-            cboFilterCategory.Size = new Size(155, 24);
+            cboFilterCategory.Size = new Size(162, 24);
             cboFilterCategory.TabIndex = 3;
             // 
             // btnSearch
